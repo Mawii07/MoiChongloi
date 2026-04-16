@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Birthday Tree! 🌳</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #4CAF50; --green-dark: #2E7D32; --green-light: #C8E6C9;
+    --yellow: #FFC107; --orange: #FF9800; --brown: #795548;
+    --sky: #87CEEB; --pink: #FF80AB; --purple: #9C27B0;
+    --white: #FFFFFF; --cream: #FFF9C4; --red: #F44336;
+    --bg: #F0FFF0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: #2E7D32;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    background: linear-gradient(135deg, #2E7D32, #388E3C);
+    padding: 12px 20px;
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  nav button {
+    background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.4);
+    color: white; padding: 8px 16px; border-radius: 50px;
+    font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+  }
+  nav button:hover, nav button.active {
+    background: white; color: #2E7D32; transform: scale(1.05);
+  }
+
+  /* ===== SECTIONS ===== */
+  .section { display: none; padding: 20px; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ===== FRONT PAGE ===== */
+  #page-cover {
+    background: linear-gradient(160deg, #1B5E20, #2E7D32, #43A047, #66BB6A);
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 30px 20px; position: relative; overflow: hidden;
+  }
+  .cover-clouds { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; }
+  .cloud { position: absolute; background: rgba(255,255,255,0.12); border-radius: 50px;
+    animation: floatCloud 8s ease-in-out infinite alternate; }
+  @keyframes floatCloud { from { transform: translateX(-20px); } to { transform: translateX(20px); } }
+  .cover-inner { position: relative; z-index: 2; }
+  .cover-tree { font-size: 100px; animation: bounce 2s ease-in-out infinite; display: block; margin-bottom: 10px; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+  .cover-title {
+    font-family: 'Fredoka One', cursive; font-size: clamp(36px, 8vw, 72px);
+    color: #FFFFFF; text-shadow: 3px 3px 0px #1B5E20, 0 0 30px rgba(255,255,100,0.3);
+    line-height: 1.1; margin-bottom: 10px;
+  }
+  .cover-subtitle { font-size: clamp(16px, 4vw, 24px); color: #C8E6C9; margin-bottom: 30px; font-weight: 600; }
+  .cover-card {
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,0.3); border-radius: 24px;
+    padding: 24px 30px; margin: 20px auto; max-width: 480px;
+    color: white;
+  }
+  .cover-card h3 { font-family: 'Fredoka One', cursive; font-size: 22px; color: #FFC107; margin-bottom: 12px; }
+  .cover-card p { font-size: 17px; line-height: 1.8; font-weight: 600; }
+  .start-btn {
+    background: #FFC107; color: #1B5E20; border: none; padding: 18px 50px;
+    font-family: 'Fredoka One', cursive; font-size: 26px; border-radius: 50px;
+    cursor: pointer; margin-top: 24px; box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: all 0.2s; animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+  .start-btn:hover { transform: scale(1.1) !important; box-shadow: 0 12px 28px rgba(0,0,0,0.4); }
+  .floating-leaves { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+  .leaf { position: absolute; font-size: 24px; animation: fall linear infinite; opacity: 0.7; }
+  @keyframes fall {
+    from { transform: translateY(-50px) rotate(0deg); opacity: 0.8; }
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== LESSON CARDS ===== */
+  .page-header {
+    text-align: center; margin-bottom: 30px; padding: 30px 20px;
+    background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+    border-radius: 24px; border: 3px solid #A5D6A7;
+  }
+  .page-header h1 { font-family: 'Fredoka One', cursive; font-size: clamp(28px,6vw,52px); color: #1B5E20; }
+  .page-header p { font-size: 18px; color: #388E3C; margin-top: 8px; font-weight: 600; }
+  .page-header .emoji-row { font-size: 40px; margin-bottom: 10px; }
+
+  .lesson-card {
+    background: white; border-radius: 24px; padding: 28px;
+    margin-bottom: 24px; box-shadow: 0 6px 20px rgba(76,175,80,0.15);
+    border: 3px solid #A5D6A7; transition: transform 0.2s;
+  }
+  .lesson-card:hover { transform: translateY(-3px); }
+  .card-number {
+    display: inline-block; background: #4CAF50; color: white;
+    font-family: 'Fredoka One', cursive; font-size: 20px;
+    width: 44px; height: 44px; border-radius: 50%;
+    text-align: center; line-height: 44px; margin-bottom: 12px;
+  }
+  .card-title { font-family: 'Fredoka One', cursive; font-size: 28px; color: #1B5E20; margin-bottom: 12px; }
+  .card-body { font-size: 18px; line-height: 1.8; color: #333; }
+  .card-body strong { color: #2E7D32; }
+
+  /* ===== TREE ILLUSTRATION ===== */
+  .tree-diagram {
+    background: linear-gradient(180deg, #87CEEB 0%, #E3F2FD 50%, #8D6E63 85%, #6D4C41 100%);
+    border-radius: 24px; padding: 20px; margin: 20px 0;
+    border: 3px solid #A5D6A7; text-align: center; position: relative;
+    min-height: 520px; overflow: hidden;
+  }
+  .tree-svg-wrap { position: relative; display: inline-block; }
+  .tree-label {
+    position: absolute; background: white; border: 2px solid #4CAF50;
+    border-radius: 12px; padding: 6px 12px; font-weight: 800; font-size: 15px;
+    color: #1B5E20; cursor: pointer; white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15); transition: all 0.2s;
+    z-index: 10;
+  }
+  .tree-label:hover { transform: scale(1.1); background: #C8E6C9; }
+  .tree-label-line {
+    position: absolute; background: #4CAF50; height: 2px; z-index: 5;
+    transform-origin: left center;
+  }
+  .part-info {
+    display: none; background: #E8F5E9; border: 2px solid #4CAF50;
+    border-radius: 16px; padding: 16px 20px; margin-top: 12px;
+    font-size: 17px; color: #2E7D32; font-weight: 600;
+    animation: fadeIn 0.3s ease;
+  }
+  .part-info.show { display: block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+  .part-info .part-icon { font-size: 36px; display: block; margin-bottom: 8px; }
+
+  /* ===== VIDEO CARDS ===== */
+  .video-card {
+    background: #1B5E20; border-radius: 20px; padding: 20px;
+    margin-bottom: 20px; color: white; display: flex; align-items: center;
+    gap: 20px; flex-wrap: wrap;
+  }
+  .video-thumb {
+    width: 120px; height: 90px; background: linear-gradient(135deg,#388E3C,#66BB6A);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 40px; flex-shrink: 0; cursor: pointer; border: 3px solid #FFC107;
+    transition: transform 0.2s;
+  }
+  .video-thumb:hover { transform: scale(1.05); }
+  .video-info h3 { font-family: 'Fredoka One', cursive; font-size: 22px; color: #FFC107; margin-bottom: 6px; }
+  .video-info p { font-size: 15px; color: #C8E6C9; font-weight: 600; }
+  .video-btn {
+    background: #FFC107; color: #1B5E20; border: none;
+    padding: 10px 22px; border-radius: 50px; font-family: 'Fredoka One', cursive;
+    font-size: 16px; cursor: pointer; transition: all 0.2s; margin-top: 10px;
+  }
+  .video-btn:hover { transform: scale(1.05); background: #FFD54F; }
+
+  /* Modal removed - videos open on YouTube */
+
+  /* ===== AUDIO BUTTON ===== */
+  .audio-btn {
+    background: var(--sky); color: #1B5E20; border: none;
+    padding: 10px 20px; border-radius: 50px;
+    font-family: 'Fredoka One', cursive; font-size: 16px; cursor: pointer;
+    margin: 8px 4px; transition: all 0.2s; border: 2px solid #1B5E20;
+  }
+  .audio-btn:hover { background: #4FC3F7; transform: scale(1.05); }
+  .audio-btn.speaking { background: #FFC107; animation: pulse 0.6s ease-in-out infinite; }
+
+  /* ===== STEPS ===== */
+  .steps-container { display: grid; gap: 16px; }
+  .step-card {
+    background: white; border-radius: 20px; padding: 20px 24px;
+    border-left: 8px solid #4CAF50; box-shadow: 0 4px 12px rgba(76,175,80,0.12);
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .step-num {
+    background: #4CAF50; color: white; font-family: 'Fredoka One', cursive;
+    font-size: 24px; min-width: 50px; height: 50px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .step-content h3 { font-family: 'Fredoka One', cursive; font-size: 22px; color: #1B5E20; margin-bottom: 6px; }
+  .step-content p { font-size: 17px; color: #444; line-height: 1.7; font-weight: 600; }
+  .step-emoji { font-size: 36px; }
+
+  /* ===== QUIZ ===== */
+  #quiz-section .page-header { background: linear-gradient(135deg,#E8EAF6,#C5CAE9); border-color: #9FA8DA; }
+  #quiz-section .page-header h1 { color: #283593; }
+  #quiz-section .page-header p { color: #3949AB; }
+
+  .quiz-progress-bar-wrap {
+    background: #E8F5E9; border-radius: 50px; height: 20px; margin-bottom: 24px;
+    border: 2px solid #A5D6A7; overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%; background: linear-gradient(90deg,#4CAF50,#FFC107);
+    border-radius: 50px; transition: width 0.5s ease;
+  }
+  .quiz-score-display {
+    text-align: center; font-family: 'Fredoka One', cursive; font-size: 20px;
+    color: #2E7D32; margin-bottom: 20px;
+  }
+  .quiz-card {
+    background: white; border-radius: 24px; padding: 28px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1); border: 3px solid #E8EAF6;
+    margin-bottom: 20px;
+  }
+  .quiz-image {
+    text-align: center; font-size: 80px; margin-bottom: 16px;
+    background: linear-gradient(135deg,#E8F5E9,#F3E5F5);
+    border-radius: 20px; padding: 20px;
+  }
+  .quiz-question { font-family: 'Fredoka One', cursive; font-size: 24px; color: #1A237E; margin-bottom: 20px; text-align: center; }
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .quiz-option {
+    background: #F5F5F5; border: 3px solid #E0E0E0;
+    border-radius: 16px; padding: 16px; font-size: 18px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; text-align: center; color: #333;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .quiz-option:hover:not(.disabled) { border-color: #9C27B0; background: #F3E5F5; transform: scale(1.03); }
+  .quiz-option.correct { background: #C8E6C9; border-color: #4CAF50; color: #1B5E20; }
+  .quiz-option.wrong { background: #FFCDD2; border-color: #F44336; color: #B71C1C; }
+  .quiz-option.disabled { cursor: not-allowed; pointer-events: none; }
+  .quiz-option .opt-emoji { font-size: 36px; }
+  .quiz-feedback {
+    display: none; text-align: center; padding: 16px; border-radius: 16px;
+    margin-top: 16px; font-family: 'Fredoka One', cursive; font-size: 22px;
+    animation: fadeIn 0.3s;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.good { background: #C8E6C9; color: #1B5E20; }
+  .quiz-feedback.bad { background: #FFCDD2; color: #B71C1C; }
+  .next-btn {
+    display: none; margin: 16px auto 0; background: #4CAF50; color: white;
+    border: none; padding: 14px 36px; border-radius: 50px;
+    font-family: 'Fredoka One', cursive; font-size: 20px; cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 4px 12px rgba(76,175,80,0.3);
+  }
+  .next-btn.show { display: block; }
+  .next-btn:hover { background: #388E3C; transform: scale(1.05); }
+
+  /* ===== REWARD / CELEBRATION ===== */
+  .celebration-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    z-index: 9998; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  .celebration-overlay.show { display: flex; }
+  .celebration-box {
+    background: linear-gradient(135deg,#1B5E20,#2E7D32);
+    border-radius: 30px; padding: 40px; text-align: center;
+    max-width: 420px; width: 90%; border: 4px solid #FFC107;
+    animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+  @keyframes popIn { from{transform:scale(0.5);opacity:0} to{transform:scale(1);opacity:1} }
+  .celebration-box h2 { font-family: 'Fredoka One', cursive; font-size: 42px; color: #FFC107; margin-bottom: 8px; }
+  .celebration-box p { font-size: 20px; color: white; font-weight: 700; margin-bottom: 20px; }
+  .stars-row { font-size: 50px; margin-bottom: 16px; animation: bounce 1s ease-in-out infinite; }
+  .confetti-piece {
+    position: fixed; width: 10px; height: 10px; border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    from { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+  .celebration-close {
+    background: #FFC107; color: #1B5E20; border: none;
+    padding: 14px 40px; border-radius: 50px; font-family: 'Fredoka One', cursive;
+    font-size: 22px; cursor: pointer; margin-top: 10px;
+  }
+
+  /* Progress Section */
+  .progress-section {
+    background: white; border-radius: 20px; padding: 24px;
+    border: 3px solid #A5D6A7; margin-bottom: 20px;
+  }
+  .progress-section h2 { font-family: 'Fredoka One', cursive; font-size: 26px; color: #1B5E20; margin-bottom: 16px; }
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(100px,1fr)); gap: 12px; }
+  .badge {
+    text-align: center; padding: 16px 8px; border-radius: 16px;
+    border: 2px dashed #A5D6A7; transition: all 0.3s;
+  }
+  .badge.earned { background: #FFF9C4; border-color: #FFC107; border-style: solid; }
+  .badge .badge-icon { font-size: 36px; display: block; margin-bottom: 6px; filter: grayscale(100%); }
+  .badge.earned .badge-icon { filter: none; }
+  .badge .badge-name { font-size: 12px; font-weight: 700; color: #9E9E9E; }
+  .badge.earned .badge-name { color: #F57F17; }
+
+  /* Fun facts */
+  .fun-fact {
+    background: linear-gradient(135deg,#FFF9C4,#FFF3E0);
+    border: 3px solid #FFC107; border-radius: 20px;
+    padding: 20px; margin: 16px 0; display: flex; gap: 14px; align-items: flex-start;
+  }
+  .fun-fact .ff-icon { font-size: 40px; flex-shrink: 0; }
+  .fun-fact .ff-text { font-size: 18px; color: #E65100; font-weight: 700; line-height: 1.6; }
+
+  /* Tips */
+  .tip-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); gap: 14px; margin-top: 16px; }
+  .tip-card {
+    background: linear-gradient(135deg,#E8F5E9,#F1F8E9); border-radius: 18px;
+    padding: 18px; border: 2px solid #A5D6A7; text-align: center;
+  }
+  .tip-card .tip-icon { font-size: 42px; display: block; margin-bottom: 10px; }
+  .tip-card p { font-size: 16px; color: #2E7D32; font-weight: 700; }
+
+  /* Mobile */
+  @media(max-width:500px){
+    .quiz-options { grid-template-columns: 1fr; }
+    .video-card { flex-direction: column; align-items: flex-start; }
+    .step-card { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="main-nav">
+  <button class="active" onclick="showPage('cover')">🏠 Home</button>
+  <button onclick="showPage('lesson1')">🌳 About Trees</button>
+  <button onclick="showPage('lesson2')">🌿 Tree Parts</button>
+  <button onclick="showPage('lesson3')">🎂 Birthday Tree</button>
+  <button onclick="showPage('videos')">📺 Videos</button>
+  <button onclick="showPage('worksheet')">✏️ Worksheet</button>
+  <button onclick="showPage('progress')">⭐ My Stars</button>
+</nav>
+
+<!-- COVER PAGE -->
+<div id="cover" class="section active" style="padding:0;">
+  <div id="page-cover">
+    <div class="floating-leaves" id="falling-leaves"></div>
+    <div class="cover-inner">
+      <span class="cover-tree">🌳</span>
+      <h1 class="cover-title">🎂 Plant a Tree<br>on Your Birthday! 🎂</h1>
+      <p class="cover-subtitle">A fun lesson for you! 🌱</p>
+      <div class="cover-card">
+        <h3>📚 Teacher Information</h3>
+        <p>
+          <strong>Topic:</strong> Planting Trees on Birthday &amp; Learning Tree Parts<br>
+          <strong>Name:</strong> NENGNUNMOI CHONGLOI<br>
+          <strong>Roll No:</strong> 241006009<br>
+          <strong>Course:</strong> B.Ed S.E (ID)
+        </p>
+      </div>
+      <button class="start-btn" onclick="showPage('lesson1');window.scrollTo(0,0)">
+        🌱 Let's Start Learning! 🌱
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON 1: ABOUT TREES -->
+<div id="lesson1" class="section">
+  <div class="page-header">
+    <div class="emoji-row">🌳 🌲 🌴 🌵</div>
+    <h1>What is a Tree? 🌳</h1>
+    <p>Let's learn about our green friends!</p>
+  </div>
+
+  <div class="lesson-card">
+    <div class="card-number">1</div>
+    <div class="card-title">🌳 A Tree is a Living Thing!</div>
+    <div class="card-body">
+      A tree is a <strong>BIG plant</strong> that lives outside.<br>
+      Trees have <strong>roots, trunk, branches, and leaves</strong>.<br>
+      Trees give us <strong>clean air, shade, and food</strong>! 🍎
+    </div>
+    <button class="audio-btn" onclick="speak('A tree is a big plant that lives outside. Trees have roots, trunk, branches, and leaves. Trees give us clean air, shade, and food!')">🔊 Listen</button>
+  </div>
+
+  <div class="lesson-card">
+    <div class="card-number">2</div>
+    <div class="card-title">🌍 Why Are Trees Important?</div>
+    <div class="card-body">
+      Trees are very <strong>special</strong> and <strong>important</strong>!<br>
+      🌬️ Trees give us <strong>fresh air</strong> to breathe<br>
+      🏠 Trees give <strong>shade</strong> when it's hot<br>
+      🍎 Trees give us <strong>fruits</strong> to eat<br>
+      🐦 Trees are <strong>homes</strong> for birds and animals<br>
+      🌧️ Trees help bring <strong>rain</strong> to our land
+    </div>
+    <button class="audio-btn" onclick="speak('Trees are very special and important! Trees give us fresh air to breathe. Trees give shade when it is hot. Trees give us fruits to eat. Trees are homes for birds and animals. Trees help bring rain to our land.')">🔊 Listen</button>
+  </div>
+
+  <div class="fun-fact">
+    <span class="ff-icon">🤔</span>
+    <div class="ff-text">Did you know? One big tree makes enough fresh air for TWO people every day! Trees are amazing! 🌟</div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="card-number">3</div>
+    <div class="card-title">🌈 Types of Trees</div>
+    <div class="card-body">
+      There are many kinds of trees around us!
+    </div>
+    <div class="tip-grid">
+      <div class="tip-card"><span class="tip-icon">🌴</span><p>Palm Tree<br>Tall and thin</p></div>
+      <div class="tip-card"><span class="tip-icon">🍎</span><p>Apple Tree<br>Gives sweet apples</p></div>
+      <div class="tip-card"><span class="tip-icon">🎋</span><p>Bamboo Tree<br>Grows very fast</p></div>
+      <div class="tip-card"><span class="tip-icon">🌲</span><p>Pine Tree<br>Stays green always</p></div>
+    </div>
+    <button class="audio-btn" style="margin-top:14px" onclick="speak('There are many kinds of trees. Palm tree is tall and thin. Apple tree gives sweet apples. Bamboo tree grows very fast. Pine tree stays green always!')">🔊 Listen</button>
+  </div>
+
+  <div style="text-align:center;margin-top:20px">
+    <button class="start-btn" style="font-size:20px;padding:14px 40px" onclick="showPage('lesson2')">
+      Next: Learn Tree Parts ➡️
+    </button>
+  </div>
+</div>
+
+<!-- LESSON 2: TREE PARTS -->
+<div id="lesson2" class="section">
+  <div class="page-header">
+    <div class="emoji-row">🌱 🌿 🍀 🍃</div>
+    <h1>Parts of a Tree 🌳</h1>
+    <p>Tap on each part to learn more!</p>
+  </div>
+
+  <!-- Interactive Tree Diagram -->
+  <div class="tree-diagram">
+    <div style="position:relative;display:inline-block;width:100%;max-width:500px">
+      <!-- Tree SVG -->
+      <svg viewBox="0 0 400 450" width="100%" style="display:block;margin:0 auto">
+        <!-- Sky -->
+        <rect width="400" height="450" fill="none"/>
+        <!-- Sun -->
+        <circle cx="350" cy="50" r="35" fill="#FFC107" opacity="0.9"/>
+        <line x1="350" y1="5" x2="350" y2="15" stroke="#FFC107" stroke-width="3"/>
+        <line x1="395" y1="50" x2="385" y2="50" stroke="#FFC107" stroke-width="3"/>
+        <line x1="325" y1="25" x2="318" y2="18" stroke="#FFC107" stroke-width="3"/>
+        <!-- Clouds -->
+        <ellipse cx="80" cy="60" rx="40" ry="22" fill="white" opacity="0.8"/>
+        <ellipse cx="110" cy="52" rx="30" ry="18" fill="white" opacity="0.8"/>
+        <ellipse cx="55" cy="55" rx="25" ry="16" fill="white" opacity="0.8"/>
+        <!-- Ground -->
+        <rect y="370" width="400" height="80" fill="#795548" rx="0"/>
+        <ellipse cx="200" cy="370" rx="200" ry="15" fill="#8D6E63"/>
+        <ellipse cx="100" cy="370" rx="30" ry="8" fill="#5D4037"/>
+        <ellipse cx="300" cy="370" rx="25" ry="8" fill="#5D4037"/>
+        <!-- Roots -->
+        <path d="M160 400 Q140 420 110 435" stroke="#5D4037" stroke-width="8" fill="none" stroke-linecap="round" id="roots-path"/>
+        <path d="M200 405 Q200 425 200 440" stroke="#5D4037" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M240 400 Q260 420 290 435" stroke="#5D4037" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <!-- Trunk -->
+        <rect x="175" y="280" width="50" height="95" rx="8" fill="#795548" id="trunk-rect"/>
+        <line x1="190" y1="285" x2="185" y2="370" stroke="#6D4C41" stroke-width="3" opacity="0.5"/>
+        <line x1="210" y1="285" x2="215" y2="370" stroke="#6D4C41" stroke-width="3" opacity="0.5"/>
+        <!-- Branches -->
+        <path d="M200 290 Q140 260 100 220" stroke="#795548" stroke-width="14" fill="none" stroke-linecap="round" id="branch-left"/>
+        <path d="M200 290 Q260 260 300 220" stroke="#795548" stroke-width="14" fill="none" stroke-linecap="round" id="branch-right"/>
+        <path d="M200 270 Q200 240 200 210" stroke="#795548" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <!-- Leaves/Canopy -->
+        <ellipse cx="200" cy="165" rx="110" ry="90" fill="#388E3C"/>
+        <ellipse cx="200" cy="150" rx="90" ry="75" fill="#43A047"/>
+        <ellipse cx="200" cy="135" rx="75" ry="65" fill="#4CAF50"/>
+        <!-- Fruit -->
+        <circle cx="150" cy="155" r="12" fill="#F44336" opacity="0.9"/>
+        <circle cx="250" cy="165" r="12" fill="#F44336" opacity="0.9"/>
+        <circle cx="200" cy="130" r="11" fill="#FF9800" opacity="0.9"/>
+        <!-- Flowers/detail -->
+        <circle cx="170" cy="185" r="8" fill="#FFEB3B" opacity="0.7"/>
+        <circle cx="230" cy="175" r="7" fill="#FFEB3B" opacity="0.7"/>
+        <!-- Birds -->
+        <path d="M310 150 Q315 145 320 150 Q325 145 330 150" stroke="#795548" stroke-width="2" fill="none"/>
+        <path d="M335 130 Q340 125 345 130 Q350 125 355 130" stroke="#795548" stroke-width="2" fill="none"/>
+        <!-- Interactive dots -->
+        <circle cx="200" cy="155" r="18" fill="#FFC107" opacity="0.9" class="tree-dot" onclick="showPart('leaves')" style="cursor:pointer"/>
+        <text x="200" y="161" text-anchor="middle" fill="#1B5E20" font-weight="bold" font-size="13" style="pointer-events:none">🍃</text>
+        <circle cx="200" cy="290" r="18" fill="#FF9800" opacity="0.9" class="tree-dot" onclick="showPart('trunk')" style="cursor:pointer"/>
+        <text x="200" y="296" text-anchor="middle" fill="white" font-weight="bold" font-size="13" style="pointer-events:none">🟫</text>
+        <circle cx="120" cy="240" r="18" fill="#9C27B0" opacity="0.9" class="tree-dot" onclick="showPart('branches')" style="cursor:pointer"/>
+        <text x="120" y="246" text-anchor="middle" fill="white" font-weight="bold" font-size="13" style="pointer-events:none">🌿</text>
+        <circle cx="200" cy="415" r="18" fill="#795548" opacity="0.9" class="tree-dot" onclick="showPart('roots')" style="cursor:pointer"/>
+        <text x="200" y="421" text-anchor="middle" fill="white" font-weight="bold" font-size="13" style="pointer-events:none">🌱</text>
+        <circle cx="200" cy="330" r="16" fill="#4CAF50" opacity="0.9" class="tree-dot" onclick="showPart('bark')" style="cursor:pointer"/>
+        <text x="200" y="336" text-anchor="middle" fill="white" font-weight="bold" font-size="12" style="pointer-events:none">🪵</text>
+      </svg>
+    </div>
+    <p style="color:#1B5E20;font-weight:700;font-size:16px;margin-top:8px">👆 Tap the glowing circles to learn each part!</p>
+  </div>
+
+  <!-- Part info panels -->
+  <div id="info-leaves" class="part-info">
+    <span class="part-icon">🍃</span>
+    <strong>LEAVES!</strong><br>
+    Leaves are flat and green. They catch sunlight. Leaves make food for the tree. They also give us fresh air! Leaves can be big or small, round or pointed!
+    <br><button class="audio-btn" style="margin-top:10px" onclick="speak('Leaves are flat and green. They catch sunlight. Leaves make food for the tree. They also give us fresh air! Leaves can be big or small, round or pointed!')">🔊 Listen</button>
+  </div>
+  <div id="info-trunk" class="part-info">
+    <span class="part-icon">🪵</span>
+    <strong>TRUNK!</strong><br>
+    The trunk is the big thick part of the tree. It holds the tree up strong and tall! The trunk carries water from roots to leaves. It is covered with bark!
+    <br><button class="audio-btn" style="margin-top:10px" onclick="speak('The trunk is the big thick part of the tree. It holds the tree up strong and tall! The trunk carries water from roots to leaves. It is covered with bark!')">🔊 Listen</button>
+  </div>
+  <div id="info-branches" class="part-info">
+    <span class="part-icon">🌿</span>
+    <strong>BRANCHES!</strong><br>
+    Branches grow out from the trunk. They hold the leaves, flowers, and fruits. Birds love to sit on branches! Branches look like arms of the tree!
+    <br><button class="audio-btn" style="margin-top:10px" onclick="speak('Branches grow out from the trunk. They hold the leaves, flowers, and fruits. Birds love to sit on branches! Branches look like arms of the tree!')">🔊 Listen</button>
+  </div>
+  <div id="info-roots" class="part-info">
+    <span class="part-icon">🌱</span>
+    <strong>ROOTS!</strong><br>
+    Roots grow under the ground. We cannot see them! Roots hold the tree so it doesn't fall. They drink water from the soil and send it up to the tree!
+    <br><button class="audio-btn" style="margin-top:10px" onclick="speak('Roots grow under the ground. We cannot see them! Roots hold the tree so it does not fall. They drink water from the soil and send it up to the tree!')">🔊 Listen</button>
+  </div>
+  <div id="info-bark" class="part-info">
+    <span class="part-icon">🟫</span>
+    <strong>BARK!</strong><br>
+    Bark is the rough brown skin of the tree. It covers and protects the trunk! Bark keeps the tree safe from insects and cold weather. If you touch a tree, you are touching its bark!
+    <br><button class="audio-btn" style="margin-top:10px" onclick="speak('Bark is the rough brown skin of the tree. It covers and protects the trunk! Bark keeps the tree safe from insects and cold weather. If you touch a tree, you are touching its bark!')">🔊 Listen</button>
+  </div>
+
+  <!-- Summary cards -->
+  <h2 style="font-family:'Fredoka One',cursive;font-size:28px;color:#1B5E20;margin:24px 0 16px;text-align:center">All Tree Parts 🌳</h2>
+  <div class="steps-container">
+    <div class="step-card"><div class="step-num">🍃</div><div class="step-content"><h3>Leaves</h3><p>Green, flat parts. Make food. Give us air! 🌬️</p></div></div>
+    <div class="step-card" style="border-left-color:#9C27B0"><div class="step-num" style="background:#9C27B0">🌿</div><div class="step-content"><h3>Branches</h3><p>Arms of the tree. Hold leaves and fruits! 🍎</p></div></div>
+    <div class="step-card" style="border-left-color:#FF9800"><div class="step-num" style="background:#FF9800">🪵</div><div class="step-content"><h3>Trunk</h3><p>Big strong body. Holds the tree up tall! 💪</p></div></div>
+    <div class="step-card" style="border-left-color:#795548"><div class="step-num" style="background:#795548">🟫</div><div class="step-content"><h3>Bark</h3><p>Rough skin. Protects the trunk! 🛡️</p></div></div>
+    <div class="step-card" style="border-left-color:#4CAF50"><div class="step-num" style="background:#388E3C">🌱</div><div class="step-content"><h3>Roots</h3><p>Underground. Drink water. Hold the tree! 💧</p></div></div>
+  </div>
+
+  <div style="text-align:center;margin-top:24px">
+    <button class="start-btn" style="font-size:20px;padding:14px 40px" onclick="showPage('lesson3')">
+      Next: Birthday Tree 🎂 ➡️
+    </button>
+  </div>
+</div>
+
+<!-- LESSON 3: BIRTHDAY TREE -->
+<div id="lesson3" class="section">
+  <div class="page-header">
+    <div class="emoji-row">🎂 🌱 🎉 🌳</div>
+    <h1>Plant a Tree on Your Birthday! 🎂</h1>
+    <p>A gift for the Earth from YOU!</p>
+  </div>
+
+  <div class="lesson-card">
+    <div class="card-title">🎂 What is a Birthday Tree?</div>
+    <div class="card-body">
+      On your birthday, instead of only getting gifts — you can <strong>GIVE a gift to Earth</strong>! 🌍<br><br>
+      You plant a small tree on your special day. Every year when it's your birthday, you visit your tree and see how big it has grown — just like YOU! 🌱➡️🌳
+    </div>
+    <button class="audio-btn" onclick="speak('On your birthday, instead of only getting gifts, you can give a gift to Earth! You plant a small tree on your special day. Every year when it is your birthday, you visit your tree and see how big it has grown, just like you!')">🔊 Listen</button>
+  </div>
+
+  <div class="fun-fact">
+    <span class="ff-icon">🌟</span>
+    <div class="ff-text">A tiny seed today becomes a BIG, beautiful tree tomorrow! Your birthday tree can live for 100 years! 🎊</div>
+  </div>
+
+  <h2 style="font-family:'Fredoka One',cursive;font-size:30px;color:#1B5E20;margin:24px 0 16px;text-align:center">How to Plant Your Birthday Tree 🌱</h2>
+
+  <div class="steps-container">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>🌱 Choose Your Sapling</h3>
+        <p>Pick a small plant (called a <strong>sapling</strong>). Ask a teacher or parent to help you choose a good tree for your area! A mango, neem, or banana tree is great! 🥭</p>
+        <button class="audio-btn" onclick="speak('Step one. Choose your sapling. Pick a small plant called a sapling. Ask a teacher or parent to help you choose a good tree for your area! A mango, neem, or banana tree is great!')">🔊 Step 1</button>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>🕳️ Dig a Hole</h3>
+        <p>Find a sunny spot in your garden or school. Use a small shovel to dig a hole in the soil. Make it big enough for the roots! 🌍</p>
+        <button class="audio-btn" onclick="speak('Step two. Dig a hole. Find a sunny spot in your garden or school. Use a small shovel to dig a hole in the soil. Make it big enough for the roots!')">🔊 Step 2</button>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>🌿 Put the Plant In</h3>
+        <p>Carefully place your small plant in the hole. Be gentle with the <strong>roots</strong>! Make sure the plant stands straight and tall! 🌱</p>
+        <button class="audio-btn" onclick="speak('Step three. Put the plant in. Carefully place your small plant in the hole. Be gentle with the roots! Make sure the plant stands straight and tall!')">🔊 Step 3</button>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>🪱 Cover with Soil</h3>
+        <p>Put the soil back around the plant. Press it down gently with your hands. This keeps the plant steady and the roots warm! 🟫</p>
+        <button class="audio-btn" onclick="speak('Step four. Cover with soil. Put the soil back around the plant. Press it down gently with your hands. This keeps the plant steady and the roots warm!')">🔊 Step 4</button>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h3>💧 Water Your Tree!</h3>
+        <p>Give your new tree a big drink of water! Water it every day. Your tree needs water like you need food! Don't forget — water it in the morning! ☀️</p>
+        <button class="audio-btn" onclick="speak('Step five. Water your tree! Give your new tree a big drink of water! Water it every day. Your tree needs water like you need food! Do not forget, water it in the morning!')">🔊 Step 5</button>
+      </div>
+    </div>
+    <div class="step-card" style="border-left-color:#FFC107">
+      <div class="step-num" style="background:#FFC107;color:#1B5E20">6</div>
+      <div class="step-content">
+        <h3>❤️ Love Your Tree!</h3>
+        <p>Visit your tree often. Talk to it! Watch it grow big and tall. Come back on your NEXT birthday and see how much it has grown — together with you! 🎉🌳</p>
+        <button class="audio-btn" onclick="speak('Step six. Love your tree! Visit your tree often. Talk to it! Watch it grow big and tall. Come back on your next birthday and see how much it has grown, together with you!')">🔊 Step 6</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-grid" style="margin-top:20px">
+    <div class="tip-card"><span class="tip-icon">☀️</span><p>Plant in sunlight!</p></div>
+    <div class="tip-card"><span class="tip-icon">💧</span><p>Water every day</p></div>
+    <div class="tip-card"><span class="tip-icon">🚫</span><p>Don't break branches</p></div>
+    <div class="tip-card"><span class="tip-icon">❤️</span><p>Take good care!</p></div>
+  </div>
+
+  <div style="text-align:center;margin-top:24px">
+    <button class="start-btn" style="font-size:20px;padding:14px 40px" onclick="showPage('videos')">
+      📺 Watch Videos ➡️
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- VIDEOS PAGE — REBUILT: Special Needs Animated Cartoon Lesson -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="videos" class="section">
+
+  <div class="page-header">
+    <div class="emoji-row">🎬 🌳 🎨 🌟</div>
+    <h1>Parts of a Tree — Cartoon Lesson! 🌳</h1>
+    <p>Press the BIG GREEN BUTTON to watch right here! 🎉</p>
+  </div>
+
+  <!-- HOW TO USE TIP -->
+  <div style="background:linear-gradient(135deg,#E8F5E9,#F1F8E9);border:3px solid #4CAF50;border-radius:20px;padding:16px 20px;margin-bottom:18px;display:flex;gap:14px;align-items:center;">
+    <span style="font-size:40px;flex-shrink:0;">💡</span>
+    <div>
+      <div style="font-family:'Fredoka One',cursive;font-size:18px;color:#1B5E20;margin-bottom:4px;">How to use this video lesson:</div>
+      <div style="font-size:15px;color:#2E7D32;font-weight:700;line-height:1.7;">
+        ▶ Press <strong>PLAY</strong> — the cartoon starts! &nbsp;|&nbsp;
+        🔊 Press <strong>HEAR IT</strong> — it reads aloud for you! &nbsp;|&nbsp;
+        🏷️ Press any <strong>part button</strong> below to jump to it!
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PLAYER SHELL ═══ -->
+  <div style="background:linear-gradient(160deg,#062010,#0D3B1A,#1B5E20);border-radius:28px;padding:16px 16px 22px;border:5px solid #FFC107;box-shadow:0 16px 60px rgba(0,0,0,0.45);">
+
+    <!-- TOP BAR -->
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <div style="font-family:'Fredoka One',cursive;font-size:18px;color:#FFC107;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:24px;display:inline-block;animation:bounce 1.5s ease-in-out infinite;">🌳</span>
+        Parts of a Tree — for YOU!
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="background:#4CAF50;color:white;border-radius:50px;padding:5px 14px;font-family:'Fredoka One',cursive;font-size:14px;">🎨 Animated</span>
+        <span id="scene-badge" style="background:#FFC107;color:#1B5E20;border-radius:50px;padding:5px 14px;font-family:'Fredoka One',cursive;font-size:14px;">Scene 1 / 6</span>
+      </div>
+    </div>
+
+    <!-- CANVAS STAGE -->
+    <div style="position:relative;border-radius:20px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.6);">
+      <canvas id="treeCanvas" style="display:block;width:100%;height:auto;background:#87CEEB;border-radius:20px;"></canvas>
+
+      <!-- PLAY OVERLAY -->
+      <div id="play-overlay" onclick="startCartoon()" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;cursor:pointer;background:radial-gradient(ellipse at 50% 45%,rgba(27,94,32,0.88) 0%,rgba(0,0,0,0.75) 100%);border-radius:20px;">
+        <div style="font-size:90px;animation:bounce 1.4s ease-in-out infinite;filter:drop-shadow(0 8px 20px rgba(0,0,0,0.6));">🌳</div>
+        <div style="background:#4CAF50;border-radius:50%;width:110px;height:110px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 16px rgba(76,175,80,0.28),0 0 0 32px rgba(76,175,80,0.12);animation:pulse 1.6s ease-in-out infinite;">
+          <span style="color:white;font-size:54px;margin-left:12px;">▶</span>
+        </div>
+        <div style="font-family:'Fredoka One',cursive;font-size:clamp(18px,4vw,26px);color:white;background:rgba(0,0,0,0.6);border-radius:50px;padding:14px 38px;border:2px solid rgba(255,193,7,0.6);">
+          ▶ PRESS TO START THE CARTOON! 🌱
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div style="background:rgba(0,0,0,0.4);border-radius:50px;height:16px;margin:14px 0 12px;overflow:hidden;border:2px solid rgba(255,255,255,0.08);">
+      <div id="cartoon-progress" style="height:100%;background:linear-gradient(90deg,#69F0AE,#FFC107,#FF7043);border-radius:50px;width:0%;transition:width 0.5s ease;box-shadow:0 2px 8px rgba(255,193,7,0.5);"></div>
+    </div>
+
+    <!-- CAPTION BOX — big, colourful, easy to read -->
+    <div id="slide-textbox" style="border-radius:20px;padding:18px 22px;margin-bottom:16px;border:4px solid rgba(255,193,7,0.5);background:rgba(255,255,255,0.07);min-height:90px;transition:all 0.4s;">
+      <div id="slide-label" style="font-family:'Fredoka One',cursive;font-size:clamp(24px,5vw,34px);color:#FFC107;margin-bottom:8px;text-shadow:2px 2px 0 rgba(0,0,0,0.4);display:flex;align-items:center;gap:10px;">
+        <span id="slide-icon" style="font-size:clamp(28px,6vw,40px);">🌳</span>
+        <span id="slide-title">Hello!</span>
+      </div>
+      <div id="slide-text" style="font-size:clamp(16px,3.2vw,21px);color:#E8F5E9;font-weight:700;line-height:1.75;">
+        Press the big green PLAY button to start! 🌱 We are going to learn about trees together!
+      </div>
+    </div>
+
+    <!-- CONTROLS ROW -->
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button onclick="startCartoon()" style="background:linear-gradient(135deg,#43A047,#1B5E20);color:white;border:none;padding:14px 28px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:20px;cursor:pointer;box-shadow:0 5px 16px rgba(76,175,80,0.5);transition:transform 0.15s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">▶ Play</button>
+        <button onclick="pauseCartoon()" id="btn-pause" style="background:linear-gradient(135deg,#FB8C00,#E65100);color:white;border:none;padding:14px 28px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:20px;cursor:pointer;box-shadow:0 5px 16px rgba(255,152,0,0.4);transition:transform 0.15s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">⏸ Pause</button>
+        <button onclick="restartCartoon()" style="background:linear-gradient(135deg,#AB47BC,#6A1B9A);color:white;border:none;padding:14px 28px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:20px;cursor:pointer;box-shadow:0 5px 16px rgba(171,71,188,0.4);transition:transform 0.15s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">🔄 Again!</button>
+      </div>
+      <button onclick="speakSlide()" id="btn-speak" style="background:linear-gradient(135deg,#0288D1,#01579B);color:white;border:none;padding:14px 28px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:20px;cursor:pointer;box-shadow:0 5px 16px rgba(2,136,209,0.5);transition:transform 0.15s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">🔊 Hear It!</button>
+    </div>
+  </div>
+
+  <!-- ═══ SCENE JUMP BUTTONS ═══ -->
+  <div style="background:white;border-radius:22px;padding:22px;border:3px solid #A5D6A7;margin-top:18px;">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:24px;color:#1B5E20;margin-bottom:16px;">📖 Choose Any Part to Learn!</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;" id="scene-thumbs"></div>
+  </div>
+
+  <!-- ═══ WHAT I LEARNED BOX ═══ -->
+  <div style="background:white;border-radius:22px;padding:22px;border:3px solid #A5D6A7;margin-top:18px;">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:24px;color:#1B5E20;margin-bottom:16px;">🤔 Think About It! Can you answer?</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;">
+      <div style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-radius:18px;padding:18px;border-left:7px solid #4CAF50;cursor:pointer;transition:transform 0.2s;" onclick="jumpToSlide(0)" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+        <div style="font-size:36px;margin-bottom:8px;">🌳</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#1B5E20;margin-bottom:4px;">What is a Tree?</div>
+        <div style="font-size:13px;color:#388E3C;font-weight:700;">Tap to watch! ▶</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#FFF9C4,#FFF59D);border-radius:18px;padding:18px;border-left:7px solid #FFC107;cursor:pointer;transition:transform 0.2s;" onclick="jumpToSlide(1)" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+        <div style="font-size:36px;margin-bottom:8px;">🌱</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#E65100;margin-bottom:4px;">What do ROOTS do?</div>
+        <div style="font-size:13px;color:#FF8F00;font-weight:700;">Tap to watch! ▶</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#FBE9E7,#FFCCBC);border-radius:18px;padding:18px;border-left:7px solid #FF5722;cursor:pointer;transition:transform 0.2s;" onclick="jumpToSlide(2)" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+        <div style="font-size:36px;margin-bottom:8px;">🪵</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#BF360C;margin-bottom:4px;">What is the TRUNK?</div>
+        <div style="font-size:13px;color:#E64A19;font-weight:700;">Tap to watch! ▶</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#E8EAF6,#C5CAE9);border-radius:18px;padding:18px;border-left:7px solid #3F51B5;cursor:pointer;transition:transform 0.2s;" onclick="jumpToSlide(3)" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+        <div style="font-size:36px;margin-bottom:8px;">🌿</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#1A237E;margin-bottom:4px;">What are BRANCHES?</div>
+        <div style="font-size:13px;color:#283593;font-weight:700;">Tap to watch! ▶</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#E0F7FA,#B2EBF2);border-radius:18px;padding:18px;border-left:7px solid #00BCD4;cursor:pointer;transition:transform 0.2s;" onclick="jumpToSlide(4)" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+        <div style="font-size:36px;margin-bottom:8px;">🍃</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#006064;margin-bottom:4px;">What do LEAVES do?</div>
+        <div style="font-size:13px;color:#00838F;font-weight:700;">Tap to watch! ▶</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#FCE4EC,#F8BBD0);border-radius:18px;padding:18px;border-left:7px solid #E91E63;cursor:pointer;transition:transform 0.2s;" onclick="jumpToSlide(5)" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+        <div style="font-size:36px;margin-bottom:8px;">🎂</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#880E4F;margin-bottom:4px;">Birthday Tree! 🌱</div>
+        <div style="font-size:13px;color:#AD1457;font-weight:700;">Tap to watch! ▶</div>
+      </div>
+    </div>
+    <p style="font-size:16px;color:#666;font-weight:700;margin-top:16px;text-align:center;">Tell your teacher your answer! 🗣️ Great job! 🌟</p>
+  </div>
+
+  <div style="text-align:center;margin-top:24px;">
+    <button class="start-btn" style="font-size:20px;padding:14px 40px;" onclick="showPage('worksheet')">✏️ Now Do the Worksheet! ➡️</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+//  PARTS OF A TREE — SPECIAL NEEDS ANIMATED LESSON (v3 — clean)
+//  Canvas: 800 × 440  |  6 scenes  |  10 s each  |  auto-speak
+// ═══════════════════════════════════════════════════════════════════
+(function(){
+  const CV = document.getElementById('treeCanvas');
+  const X  = CV.getContext('2d');
+  const W = 800, H = 440;
+  CV.width = W; CV.height = H;
+
+  /* ── SLIDE DATA ── */
+  const SLIDES = [
+    { emoji:'🌳', icon:'🌳', title:'What is a TREE?', bdCol:'#FFC107',
+      audio:'Hello! I am a happy tree! A tree is a big, tall, green plant. Trees live outside. They are beautiful and very important. Trees are our best friends!',
+      draw: scene_Intro },
+    { emoji:'🌱', icon:'🌱', title:'ROOTS',            bdCol:'#4CAF50',
+      audio:'These are the ROOTS! Roots grow under the ground. We cannot see them! Roots drink water from the soil. Roots hold the tree so it does not fall!',
+      draw: scene_Roots },
+    { emoji:'🪵', icon:'🪵', title:'TRUNK & BARK',     bdCol:'#FF5722',
+      audio:'This is the TRUNK! The trunk is the big, thick, brown part. It is very strong! It holds the whole tree tall. The rough skin on the trunk is called BARK. Bark keeps the tree safe!',
+      draw: scene_Trunk },
+    { emoji:'🌿', icon:'🌿', title:'BRANCHES',          bdCol:'#3F51B5',
+      audio:'These are the BRANCHES! Branches grow out from the trunk like arms! They hold the leaves and fruits. Birds love to sit on branches!',
+      draw: scene_Branches },
+    { emoji:'🍃', icon:'🍃', title:'LEAVES',            bdCol:'#00BCD4',
+      audio:'These are the LEAVES! Leaves are flat and green. They catch sunlight to make food for the tree. Leaves also give us fresh, clean air to breathe every day!',
+      draw: scene_Leaves },
+    { emoji:'🎂', icon:'🎂', title:'Plant a Birthday Tree!', bdCol:'#E91E63',
+      audio:'On your birthday, plant a small tree as a gift to Earth! Dig a hole, put the plant in, cover it with soil, and water it every day. Watch it grow big, just like you!',
+      draw: scene_Birthday },
+  ];
+
+  const SLIDE_DUR = 12000;
+  let cS=0, afr=null, playing=false, sst=null, tick=0;
+
+  /* ── DRAWING HELPERS ── */
+  function bgSky(st,sb,gt,gb){
+    let sg=X.createLinearGradient(0,0,0,H*0.62); sg.addColorStop(0,st); sg.addColorStop(1,sb||'#B3E5FC');
+    X.fillStyle=sg; X.fillRect(0,0,W,H*0.62);
+    let gg=X.createLinearGradient(0,H*0.62,0,H); gg.addColorStop(0,gt||'#66BB6A'); gg.addColorStop(1,gb||'#2E7D32');
+    X.fillStyle=gg; X.fillRect(0,H*0.62,W,H*0.38);
+  }
+  function dSun(x,y,r,t){
+    X.save(); X.shadowColor='rgba(255,220,0,0.95)'; X.shadowBlur=50;
+    let g=X.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,'#FFFDE7'); g.addColorStop(0.6,'#FFE57F'); g.addColorStop(1,'#FFC107');
+    X.fillStyle=g; X.beginPath(); X.arc(x,y,r,0,Math.PI*2); X.fill(); X.restore();
+    for(let i=0;i<12;i++){
+      let a=i*Math.PI/6+t*0.007, L=14+6*Math.sin(t*0.06+i);
+      X.save(); X.strokeStyle='rgba(255,200,0,0.85)'; X.lineWidth=4; X.lineCap='round';
+      X.beginPath(); X.moveTo(x+Math.cos(a)*(r+6),y+Math.sin(a)*(r+6));
+      X.lineTo(x+Math.cos(a)*(r+6+L),y+Math.sin(a)*(r+6+L)); X.stroke(); X.restore();
+    }
+    // smiley face on sun
+    X.save(); X.fillStyle='rgba(93,64,53,0.7)';
+    X.beginPath(); X.arc(x-11,y-8,5,0,Math.PI*2); X.fill();
+    X.beginPath(); X.arc(x+11,y-8,5,0,Math.PI*2); X.fill();
+    X.strokeStyle='rgba(93,64,53,0.7)'; X.lineWidth=4; X.lineCap='round';
+    X.beginPath(); X.arc(x,y+2,10,0.3,Math.PI-0.3); X.stroke(); X.restore();
+  }
+  function dCloud(x,y,s,t,o){
+    let dx=Math.sin(t*0.012+(o||0))*16;
+    X.save(); X.fillStyle='rgba(255,255,255,0.97)'; X.shadowColor='rgba(180,220,255,0.5)'; X.shadowBlur=14;
+    X.beginPath(); X.ellipse(x+dx,y,s*1.8,s,0,0,Math.PI*2); X.fill();
+    X.beginPath(); X.ellipse(x+dx-s,y+s*0.4,s*0.9,s*0.8,0,0,Math.PI*2); X.fill();
+    X.beginPath(); X.ellipse(x+dx+s,y+s*0.4,s*0.9,s*0.8,0,0,Math.PI*2); X.fill();
+    X.restore();
+  }
+  function dTrunk(cx,gY,h,w,glowCol){
+    if(glowCol){X.save();X.shadowColor=glowCol;X.shadowBlur=45;}
+    let g=X.createLinearGradient(cx-w/2,0,cx+w/2,0);
+    g.addColorStop(0,'#4E342E'); g.addColorStop(0.45,'#8D6E63'); g.addColorStop(1,'#5D4037');
+    X.fillStyle=g; X.beginPath(); X.roundRect(cx-w/2,gY-h,w,h,10); X.fill();
+    if(glowCol) X.restore();
+    X.strokeStyle='rgba(0,0,0,0.12)'; X.lineWidth=2.5;
+    for(let i=1;i<5;i++){
+      let y=gY-h+i*(h/5);
+      X.beginPath(); X.moveTo(cx-w/2+6,y); X.bezierCurveTo(cx-w/4,y-5,cx+w/4,y+5,cx+w/2-6,y); X.stroke();
+    }
+  }
+  function dCanopy(cx,cy,rx,ry,c1,c2,glow){
+    if(glow){X.save();X.shadowColor=c1;X.shadowBlur=36;}
+    let g=X.createRadialGradient(cx,cy-ry*0.3,10,cx,cy,rx);
+    g.addColorStop(0,c1); g.addColorStop(1,c2);
+    X.fillStyle=g; X.beginPath(); X.ellipse(cx,cy,rx,ry,0,0,Math.PI*2); X.fill();
+    if(glow) X.restore();
+  }
+  function bigLbl(txt,x,y,bg,fc,sz){
+    sz=sz||20; fc=fc||'#1B5E20';
+    X.save(); X.font=`900 ${sz}px 'Fredoka One',Nunito,sans-serif`;
+    let tw=X.measureText(txt).width, p=18, bh=sz+20, bw=tw+p*2;
+    X.fillStyle='rgba(0,0,0,0.25)'; X.beginPath(); X.roundRect(x-bw/2+4,y-bh/2+4,bw,bh,14); X.fill();
+    X.fillStyle=bg; X.beginPath(); X.roundRect(x-bw/2,y-bh/2,bw,bh,14); X.fill();
+    X.strokeStyle=fc; X.lineWidth=3; X.beginPath(); X.roundRect(x-bw/2,y-bh/2,bw,bh,14); X.stroke();
+    X.fillStyle=fc; X.textAlign='center'; X.textBaseline='middle'; X.fillText(txt,x,y); X.restore();
+  }
+  function em(e,x,y,sz){
+    X.save(); X.font=`${sz}px serif`; X.textAlign='center'; X.textBaseline='middle'; X.fillText(e,x,y); X.restore();
+  }
+  function pArrow(x1,y1,x2,y2,col,t){
+    let al=0.65+0.35*Math.sin(t*0.09);
+    X.save(); X.globalAlpha=al; X.strokeStyle=col; X.lineWidth=6; X.lineCap='round';
+    X.setLineDash([14,8]); X.beginPath(); X.moveTo(x1,y1); X.lineTo(x2,y2); X.stroke(); X.setLineDash([]);
+    let a=Math.atan2(y2-y1,x2-x1);
+    X.fillStyle=col; X.beginPath();
+    X.moveTo(x2,y2); X.lineTo(x2-20*Math.cos(a-0.4),y2-20*Math.sin(a-0.4));
+    X.lineTo(x2-20*Math.cos(a+0.4),y2-20*Math.sin(a+0.4)); X.closePath(); X.fill(); X.restore();
+  }
+  function treeFace(cx,gY,h,sw){
+    let ey=gY-h*0.38, ex=cx+(sw||0);
+    X.save(); X.fillStyle='rgba(30,100,35,0.9)';
+    // eyes
+    X.beginPath(); X.arc(ex-14,ey-6,7,0,Math.PI*2); X.fill();
+    X.beginPath(); X.arc(ex+14,ey-6,7,0,Math.PI*2); X.fill();
+    // shine
+    X.fillStyle='white';
+    X.beginPath(); X.arc(ex-11,ey-9,2.5,0,Math.PI*2); X.fill();
+    X.beginPath(); X.arc(ex+17,ey-9,2.5,0,Math.PI*2); X.fill();
+    // smile
+    X.strokeStyle='rgba(30,100,35,0.9)'; X.lineWidth=5; X.lineCap='round';
+    X.beginPath(); X.arc(ex,ey+5,14,0.28,Math.PI-0.28); X.stroke(); X.restore();
+  }
+  function topBanner(txt,col){
+    let g=X.createLinearGradient(0,0,W,0);
+    g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(0.12,col+'ee'); g.addColorStop(0.88,col+'ee'); g.addColorStop(1,'rgba(0,0,0,0)');
+    X.fillStyle=g; X.fillRect(0,0,W,58);
+    X.save(); X.font=`900 28px 'Fredoka One',Nunito,sans-serif`; X.fillStyle='white';
+    X.textAlign='center'; X.textBaseline='middle'; X.shadowColor='rgba(0,0,0,0.5)'; X.shadowBlur=8;
+    X.fillText(txt,W/2,29); X.restore();
+  }
+  // a rounded bright word-bubble
+  function wordBubble(txt,x,y,bg,fc){
+    X.save(); X.font=`bold 18px 'Fredoka One',Nunito,sans-serif`;
+    let tw=X.measureText(txt).width, p=14, bh=36, bw=tw+p*2;
+    X.fillStyle='rgba(0,0,0,0.22)'; X.beginPath(); X.roundRect(x-bw/2+3,y-bh/2+3,bw,bh,12); X.fill();
+    X.fillStyle=bg; X.beginPath(); X.roundRect(x-bw/2,y-bh/2,bw,bh,12); X.fill();
+    X.fillStyle=fc; X.textAlign='center'; X.textBaseline='middle'; X.fillText(txt,x,y); X.restore();
+  }
+
+  /* ════════ SCENE 0 — INTRO ════════ */
+  function scene_Intro(t){
+    // vivid sky + ground
+    let sg=X.createLinearGradient(0,0,0,H*0.62); sg.addColorStop(0,'#1565C0'); sg.addColorStop(0.5,'#42A5F5'); sg.addColorStop(1,'#B3E5FC');
+    X.fillStyle=sg; X.fillRect(0,0,W,H*0.62);
+    let gg=X.createLinearGradient(0,H*0.62,0,H); gg.addColorStop(0,'#66BB6A'); gg.addColorStop(1,'#1B5E20');
+    X.fillStyle=gg; X.fillRect(0,H*0.62,W,H*0.38);
+    dSun(W-105,72,52,t);
+    dCloud(150,70,34,t,0); dCloud(430,52,26,t,1.5); dCloud(660,78,22,t,3);
+
+    let gY=H*0.62, cx=W*0.38, sw=Math.sin(t*0.03)*8;
+    // full tree
+    dTrunk(cx,gY,160,62);
+    // roots peeking
+    X.save(); X.strokeStyle='#6D4C41'; X.lineWidth=10; X.lineCap='round';
+    [[cx-14,gY,cx-68,gY+72],[cx,gY,cx,gY+82],[cx+14,gY,cx+68,gY+72]].forEach(([x1,y1,x2,y2])=>{
+      X.beginPath(); X.moveTo(x1,y1); X.lineTo(x2,y2); X.stroke();
+    }); X.restore();
+    // layered canopy — 3 colours
+    dCanopy(cx+sw,gY-230,170,140,'#81C784','#1B5E20');
+    dCanopy(cx+sw,gY-250,132,110,'#A5D6A7','#2E7D32');
+    dCanopy(cx+sw,gY-270,95,78,'#C8E6C9','#43A047');
+    // smiley face on canopy
+    treeFace(cx,gY,160,sw);
+    // colourful fruit
+    ['#EF5350','#FF8F00','#EF5350','#AD1457'].forEach((c,i)=>{
+      let fx=cx-80+i*55+sw*0.6, fy=gY-245+Math.sin(t*0.05+i)*9;
+      X.save(); X.shadowColor=c; X.shadowBlur=14;
+      X.fillStyle=c; X.beginPath(); X.arc(fx,fy,13,0,Math.PI*2); X.fill(); X.restore();
+      em(i%2===0?'🍎':'🍊',fx,fy,20);
+    });
+    // speech bubble from tree
+    let bx=cx+sw+50, by=gY-350;
+    X.save(); X.fillStyle='white'; X.strokeStyle='#4CAF50'; X.lineWidth=4;
+    X.beginPath(); X.roundRect(bx,by,220,64,18); X.fill(); X.stroke();
+    X.beginPath(); X.moveTo(bx+28,by+64); X.lineTo(bx+12,by+96); X.lineTo(bx+60,by+64);
+    X.fillStyle='white'; X.fill(); X.strokeStyle='#4CAF50'; X.lineWidth=3; X.stroke();
+    X.save(); X.font='bold 17px Nunito,sans-serif'; X.fillStyle='#1B5E20';
+    X.textAlign='center'; X.textBaseline='middle'; X.fillText('Hi! I am a TREE! 🌳',bx+110,by+28); X.restore();
+    X.font='bold 15px Nunito,sans-serif'; X.fillStyle='#2E7D32';
+    X.textAlign='center'; X.textBaseline='middle'; X.fillText("I'm your friend! 💚",bx+110,by+50); X.restore();
+    // flying birds
+    let birdX=(t*2.2)%W;
+    X.save(); X.strokeStyle='#1A237E'; X.lineWidth=3;
+    [[birdX%W,90],[birdX%W+55,78]].forEach(([bx2,by2])=>{
+      X.beginPath(); X.moveTo(bx2,by2); X.quadraticCurveTo(bx2+11,by2-10,bx2+22,by2);
+      X.quadraticCurveTo(bx2+33,by2-10,bx2+44,by2); X.stroke();
+    }); X.restore();
+    // butterfly
+    em('🦋',85+Math.sin(t*0.07)*30,H*0.44+Math.cos(t*0.09)*18,34);
+    // rainbow
+    X.save(); X.globalAlpha=0.18; X.lineWidth=24;
+    ['#EF5350','#FF9800','#FFEE58','#66BB6A','#42A5F5','#7E57C2'].forEach((c,i)=>{
+      X.strokeStyle=c; X.beginPath(); X.arc(W+80,H*0.62,360-i*26,Math.PI,Math.PI*2); X.stroke();
+    }); X.restore();
+    // side info panels
+    let px=W*0.75;
+    bigLbl('Trees are BIG plants! 🌿',px,H*0.18,'#E8F5E9','#1B5E20',17);
+    bigLbl('Trees are GREEN 💚',       px,H*0.32,'#C8E6C9','#1B5E20',17);
+    bigLbl('Trees give FOOD 🍎',       px,H*0.46,'#DCEDC8','#1B5E20',17);
+    bigLbl('Trees give AIR 🌬️',       px,H*0.60,'#A5D6A7','#1B5E20',17);
+    bigLbl('Trees give SHADE ☀️',      px,H*0.74,'#B9F6CA','#1B5E20',17);
+    topBanner('🌳  WHAT IS A TREE?  🌳','#2E7D32');
+  }
+
+  /* ════════ SCENE 1 — ROOTS ════════ */
+  function scene_Roots(t){
+    let skyH=H*0.47;
+    // split-view background
+    let sg=X.createLinearGradient(0,0,0,skyH); sg.addColorStop(0,'#1565C0'); sg.addColorStop(1,'#64B5F6');
+    X.fillStyle=sg; X.fillRect(0,0,W,skyH);
+    [['#A1887F',skyH,skyH+30],['#8D6E63',skyH+30,skyH+80],['#795548',skyH+80,skyH+160],['#6D4C41',skyH+160,H]].forEach(([c,y1,y2])=>{
+      X.fillStyle=c; X.fillRect(0,y1,W,y2-y1);
+    });
+    // soil texture dots
+    X.fillStyle='rgba(0,0,0,0.07)';
+    for(let i=0;i<40;i++) X.fillRect(20+i*20+((i*37)%12),skyH+15+((i*53)%110),4,4);
+    // glowing ground line
+    X.save(); X.strokeStyle='#FFC107'; X.lineWidth=7; X.shadowColor='#FFC107'; X.shadowBlur=22;
+    X.setLineDash([22,12]); X.beginPath(); X.moveTo(0,skyH); X.lineTo(W,skyH); X.stroke(); X.setLineDash([]); X.restore();
+    // labels
+    bigLbl('☀️ ABOVE GROUND',170,skyH-26,'rgba(255,255,255,0.9)','#1B5E20',18);
+    bigLbl('🌍 UNDERGROUND',170,skyH+28,'rgba(60,30,10,0.88)','#FFF9C4',18);
+    // tree above
+    let cx=W*0.36, gY=skyH;
+    dCloud(110,56,28,t,0); dCloud(420,44,22,t,2);
+    dTrunk(cx,gY,120,48);
+    dCanopy(cx,gY-168,105,90,'#81C784','#1B5E20');
+    treeFace(cx,gY,120,Math.sin(t*0.03)*6);
+    // animated roots — wiggling, thick, colourful
+    X.save(); X.lineCap='round'; X.lineJoin='round';
+    [{sx:cx-14,ex:cx-132,ey:gY+125,ctX:cx-65,ctY:gY+55,w:16,c:'#BCAAA4'},
+     {sx:cx,   ex:cx,    ey:gY+148,ctX:cx+26, ctY:gY+75,w:16,c:'#A1887F'},
+     {sx:cx+14,ex:cx+132,ey:gY+125,ctX:cx+65, ctY:gY+55,w:16,c:'#BCAAA4'},
+     {sx:cx-10,ex:cx-200,ey:gY+90, ctX:cx-100,ctY:gY+28,w:11,c:'#8D6E63'},
+     {sx:cx+10,ex:cx+200,ey:gY+90, ctX:cx+100,ctY:gY+28,w:11,c:'#8D6E63'},
+     {sx:cx-60,ex:cx-160,ey:gY+175,ctX:cx-110,ctY:gY+130,w:8,c:'#795548'},
+     {sx:cx+60,ex:cx+160,ey:gY+175,ctX:cx+110,ctY:gY+130,w:8,c:'#795548'},
+    ].forEach((r,i)=>{
+      X.save(); X.shadowColor='rgba(0,0,0,0.35)'; X.shadowBlur=8; X.strokeStyle=r.c; X.lineWidth=r.w;
+      let wiggle=Math.sin(t*0.055+i*1.2)*7;
+      X.beginPath(); X.moveTo(r.sx,gY);
+      X.quadraticCurveTo(r.ctX+wiggle,r.ctY,r.ex,r.ey); X.stroke(); X.restore();
+    }); X.restore();
+    // animated water drops rising upward into roots
+    for(let i=0;i<14;i++){
+      let wx=44+i*54, wy=H-12-((t*2.0+i*55)%(H-skyH-10));
+      X.save(); X.globalAlpha=Math.min(1.0,(H-wy-skyH+60)/70); em('💧',wx,wy,22); X.restore();
+    }
+    // root label panel
+    let px=W*0.74;
+    pArrow(px-100,skyH+88,cx+155,skyH+110,'#FFC107',t);
+    bigLbl('🌱 ROOTS',               px,skyH+60, '#E8F5E9','#1B5E20',24);
+    bigLbl('🌍 Live UNDERGROUND',     px,skyH+104,'#FFF9C4','#3E2723',17);
+    bigLbl('💧 Drink WATER from soil',px,skyH+140,'#E3F2FD','#0D47A1',17);
+    bigLbl('💪 HOLD the tree up!',    px,skyH+176,'#E8F5E9','#1B5E20',17);
+    bigLbl('🙈 We CANNOT see them!',  px,skyH+212,'#FFF9C4','#BF360C',15);
+    topBanner('🌱  ROOTS — They live under the ground!','#2E7D32');
+  }
+
+  /* ════════ SCENE 2 — TRUNK & BARK ════════ */
+  function scene_Trunk(t){
+    let sg=X.createLinearGradient(0,0,0,H*0.62); sg.addColorStop(0,'#0D47A1'); sg.addColorStop(1,'#90CAF9');
+    X.fillStyle=sg; X.fillRect(0,0,W,H*0.62);
+    let gg=X.createLinearGradient(0,H*0.62,0,H); gg.addColorStop(0,'#81C784'); gg.addColorStop(1,'#2E7D32');
+    X.fillStyle=gg; X.fillRect(0,H*0.62,W,H*0.38);
+    dSun(W-100,72,46,t); dCloud(130,70,30,t,0); dCloud(490,54,24,t,2);
+    let gY=H*0.62, cx=W*0.35, sw=Math.sin(t*0.03)*5;
+    // leafy canopy (fade)
+    dCanopy(cx+sw,gY-210,145,122,'rgba(129,199,132,0.55)','rgba(27,94,32,0.55)');
+    // highlighted trunk — glowing orange
+    dTrunk(cx,gY,180,72,'#FF9800');
+    // animated scanning highlight
+    let scanY=gY-180+((t*1.4)%180);
+    X.save(); X.fillStyle='rgba(255,152,0,0.32)'; X.fillRect(cx-37,scanY-8,74,20); X.restore();
+    // pulsing outline
+    X.save(); X.strokeStyle='#FFC107'; X.lineWidth=4+3*Math.sin(t*0.08); X.globalAlpha=0.9; X.shadowColor='#FFC107'; X.shadowBlur=28;
+    X.beginPath(); X.roundRect(cx-37,gY-180,74,180,10); X.stroke(); X.restore();
+    treeFace(cx,gY,180,sw);
+    // squirrel climbing
+    let sy=gY-55-((t*1.8)%160);
+    em('🐿️',cx+50,sy,36);
+    // magnified bark circle
+    let mgx=W*0.72, mgy=H*0.42, mgr=90;
+    X.save(); X.beginPath(); X.arc(mgx,mgy,mgr,0,Math.PI*2); X.clip();
+    X.fillStyle='#6D4C41'; X.fillRect(mgx-mgr,mgy-mgr,mgr*2,mgr*2);
+    X.strokeStyle='#4E342E'; X.lineWidth=6;
+    for(let i=0;i<10;i++){
+      X.beginPath(); X.moveTo(mgx-mgr+8,mgy-mgr+i*20);
+      X.bezierCurveTo(mgx-30,mgy-mgr+i*20-10,mgx+30,mgy-mgr+i*20+10,mgx+mgr-8,mgy-mgr+i*20); X.stroke();
+    }
+    X.restore();
+    X.save(); X.strokeStyle='#FF5722'; X.lineWidth=7; X.shadowColor='#FF5722'; X.shadowBlur=22;
+    X.beginPath(); X.arc(mgx,mgy,mgr,0,Math.PI*2); X.stroke();
+    X.lineCap='round'; X.lineWidth=10; X.strokeStyle='#795548';
+    X.beginPath(); X.moveTo(mgx+mgr*0.72,mgy+mgr*0.72); X.lineTo(mgx+mgr+40,mgy+mgr+40); X.stroke(); X.restore();
+    wordBubble('🔍 BARK — close up!',mgx,mgy+mgr+28,'#FBE9E7','#BF360C');
+    pArrow(cx+40,gY-90,mgx-mgr-12,mgy,'#FF9800',t);
+    wordBubble('🪵 TRUNK',cx,gY+32,'#FF9800','white');
+    wordBubble('🟫 BARK',mgx-50,mgy-mgr+16,'#FF5722','white');
+    let px=W*0.74;
+    bigLbl('🪵 TRUNK',              px,H*0.2, '#FFF3E0','#E65100',26);
+    bigLbl('Big & THICK! 💪',       px,H*0.32,'#FFF3E0','#BF360C',17);
+    bigLbl('Holds the tree TALL!',   px,H*0.43,'#FFF3E0','#BF360C',17);
+    bigLbl('🟫 BARK = rough skin',   px,H*0.55,'#FBE9E7','#BF360C',17);
+    bigLbl('Keeps tree SAFE! 🛡️',  px,H*0.67,'#FBE9E7','#BF360C',17);
+    bigLbl('Like a tree COAT! 🧥',   px,H*0.79,'#FBE9E7','#BF360C',17);
+    topBanner('🪵  TRUNK & BARK — The strong body of the tree!','#D84315');
+  }
+
+  /* ════════ SCENE 3 — BRANCHES ════════ */
+  function scene_Branches(t){
+    let sg=X.createLinearGradient(0,0,0,H*0.62); sg.addColorStop(0,'#1A237E'); sg.addColorStop(0.6,'#7986CB'); sg.addColorStop(1,'#C5CAE9');
+    X.fillStyle=sg; X.fillRect(0,0,W,H*0.62);
+    let gg=X.createLinearGradient(0,H*0.62,0,H); gg.addColorStop(0,'#81C784'); gg.addColorStop(1,'#2E7D32');
+    X.fillStyle=gg; X.fillRect(0,H*0.62,W,H*0.38);
+    dCloud(130,60,28,t,0); dCloud(520,46,24,t,1.8);
+    em('⭐',W-70,60,40); em('🌙',W-130,44,28);
+    let gY=H*0.62, cx=W*0.4, sw=Math.sin(t*0.03)*7;
+    dTrunk(cx,gY,152,58);
+    // branches — colourful glow, different browns
+    let bDefs=[
+      {x1:cx,y1:gY-108,x2:cx-148,y2:gY-238,w:22,c:'#6D4C41'},
+      {x1:cx,y1:gY-108,x2:cx+148,y2:gY-238,w:22,c:'#795548'},
+      {x1:cx,y1:gY-138,x2:cx,    y2:gY-282,w:18,c:'#5D4037'},
+      {x1:cx-148,y1:gY-238,x2:cx-198,y2:gY-318,w:13,c:'#8D6E63'},
+      {x1:cx+148,y1:gY-238,x2:cx+198,y2:gY-318,w:13,c:'#8D6E63'},
+      {x1:cx-148,y1:gY-238,x2:cx-88, y2:gY-335,w:11,c:'#A1887F'},
+      {x1:cx+148,y1:gY-238,x2:cx+88, y2:gY-335,w:11,c:'#A1887F'},
+    ];
+    X.save(); X.shadowColor='rgba(255,193,7,0.65)'; X.shadowBlur=26;
+    bDefs.forEach((b,i)=>{
+      let bsw=Math.sin(t*0.04+i*0.8)*6;
+      X.strokeStyle=b.c; X.lineWidth=b.w; X.lineCap='round';
+      X.beginPath(); X.moveTo(b.x1,b.y1); X.lineTo(b.x2+bsw,b.y2); X.stroke();
+    }); X.restore();
+    // mini leaf clusters at tips
+    [[cx-148,gY-248],[cx+148,gY-248],[cx,gY-290],[cx-200,gY-322],[cx+200,gY-322],[cx-90,gY-342],[cx+90,gY-342]].forEach(([bx,by],i)=>{
+      dCanopy(bx+Math.sin(t*0.045+i)*7,by,48,38,'rgba(102,187,106,0.55)','rgba(27,94,32,0.38)');
+    });
+    treeFace(cx,gY,152,sw);
+    // birds with different emojis
+    [[cx-162,gY-252,'🐦'],[cx+162,gY-252,'🐧'],[cx-202,gY-326,'🦜'],[cx+202,gY-326,'🦅']].forEach(([bx,by,bird],i)=>{
+      em(bird,bx,by+Math.sin(t*0.08+i)*7,32);
+    });
+    // eagle soaring
+    em('🦅',(t*2.5)%W,H*0.27+Math.sin(t*0.04)*24,36);
+    let px=W*0.74;
+    pArrow(px-95,H*0.52,cx+165,gY-235,'#7986CB',t);
+    bigLbl('🌿 BRANCHES',           px,H*0.36,'#E8EAF6','#1A237E',26);
+    bigLbl('Grow from the TRUNK 🪵', px,H*0.48,'#E8EAF6','#283593',17);
+    bigLbl('Like ARMS of the tree 💪',px,H*0.59,'#E8EAF6','#283593',17);
+    bigLbl('Birds SIT here 🐦',      px,H*0.70,'#E8EAF6','#283593',17);
+    bigLbl('Hold LEAVES & Fruits 🍃',px,H*0.81,'#E8EAF6','#283593',17);
+    topBanner('🌿  BRANCHES — Like the arms of the tree!','#283593');
+  }
+
+  /* ════════ SCENE 4 — LEAVES ════════ */
+  function scene_Leaves(t){
+    let sg=X.createLinearGradient(0,0,0,H*0.62); sg.addColorStop(0,'#006064'); sg.addColorStop(0.5,'#00ACC1'); sg.addColorStop(1,'#B2EBF2');
+    X.fillStyle=sg; X.fillRect(0,0,W,H*0.62);
+    let gg=X.createLinearGradient(0,H*0.62,0,H); gg.addColorStop(0,'#81C784'); gg.addColorStop(1,'#1B5E20');
+    X.fillStyle=gg; X.fillRect(0,H*0.62,W,H*0.38);
+    dSun(W-96,66,48,t); dCloud(145,66,30,t,0); dCloud(430,50,24,t,2);
+    let gY=H*0.62, cx=W*0.37, sw=Math.sin(t*0.035)*9;
+    dTrunk(cx,gY,155,58);
+    // pulsing layered canopy
+    let lp=1+0.06*Math.sin(t*0.09);
+    dCanopy(cx+sw,gY-228,168*lp,145*lp,'#2E7D32','#1B5E20',true);
+    dCanopy(cx+sw,gY-248,136*lp,116*lp,'#388E3C','#1B5E20');
+    dCanopy(cx+sw,gY-268,104*lp,86*lp,'#43A047','#2E7D32');
+    dCanopy(cx+sw,gY-288,74*lp,60*lp,'#66BB6A','#388E3C');
+    // individual swaying leaves
+    let leafCols=['#43A047','#66BB6A','#81C784','#A5D6A7','#2E7D32','#388E3C','#4CAF50','#1B5E20'];
+    for(let i=0;i<24;i++){
+      let lx=cx-140+i*14+Math.sin(t*0.06+i)*18, ly=gY-172-i*10+Math.cos(t*0.05+i*0.9)*16;
+      X.save(); X.translate(lx,ly); X.rotate(Math.sin(t*0.045+i)*0.6);
+      X.fillStyle=leafCols[i%leafCols.length];
+      X.beginPath(); X.ellipse(0,0,14,9,0,0,Math.PI*2); X.fill(); X.restore();
+    }
+    // sun rays hitting canopy
+    X.save(); X.globalAlpha=0.12;
+    for(let i=0;i<8;i++){
+      let angle=-1.2+i*0.34;
+      X.fillStyle=`rgba(255,220,0,0.22)`;
+      X.beginPath(); X.moveTo(W-96,66);
+      X.lineTo(cx+sw+Math.cos(angle)*220,gY-232+Math.sin(angle)*150);
+      X.lineTo(cx+sw+Math.cos(angle)*190+24,gY-210+Math.sin(angle)*125);
+      X.closePath(); X.fill();
+    } X.restore();
+    // rising oxygen bubbles — bright cyan
+    for(let i=0;i<10;i++){
+      let bx=cx-110+i*26+Math.sin(t*0.04+i*0.9)*12;
+      let by=gY-300-((t*1.8+i*70)%170);
+      X.save(); X.globalAlpha=0.85; X.strokeStyle='#00E5FF'; X.lineWidth=3.5; X.shadowColor='#00E5FF'; X.shadowBlur=12;
+      X.beginPath(); X.arc(bx,by,16,0,Math.PI*2); X.stroke();
+      X.font='bold 14px Nunito,sans-serif'; X.fillStyle='#006064'; X.textAlign='center'; X.textBaseline='middle';
+      X.fillText('O₂',bx,by); X.restore();
+    }
+    treeFace(cx,gY,155,sw);
+    // formula panel: sun+water→food+air
+    let px=W*0.77;
+    bigLbl('How LEAVES work:',px,H*0.14,'rgba(0,188,212,0.22)','#006064',18);
+    em('☀️',px-54,H*0.26,38); em('➕',px,H*0.26,26); em('💧',px+54,H*0.26,34);
+    em('⬇️',px,H*0.36,30);
+    bigLbl('🍃 Food for tree!',px,H*0.46,'#C8E6C9','#1B5E20',18);
+    em('➕',px,H*0.55,26);
+    bigLbl('🌬️ Fresh AIR for us!',px,H*0.64,'#E0F7FA','#006064',18);
+    pArrow(px-105,H*0.74,cx+145,gY-250,'#00BCD4',t);
+    bigLbl('🍃 LEAVES',      px,H*0.74,'#E0F7FA','#006064',20);
+    bigLbl('Flat and GREEN 💚',px,H*0.84,'#E0F7FA','#006064',16);
+    bigLbl('Catch SUNLIGHT ☀️',px,H*0.93,'#E0F7FA','#006064',16);
+    topBanner('🍃  LEAVES — They make food and give us clean air!','#00838F');
+  }
+
+  /* ════════ SCENE 5 — BIRTHDAY TREE ════════ */
+  function scene_Birthday(t){
+    let sg=X.createLinearGradient(0,0,0,H*0.62); sg.addColorStop(0,'#880E4F'); sg.addColorStop(0.5,'#E91E63'); sg.addColorStop(1,'#F8BBD0');
+    X.fillStyle=sg; X.fillRect(0,0,W,H*0.62);
+    let gg=X.createLinearGradient(0,H*0.62,0,H); gg.addColorStop(0,'#66BB6A'); gg.addColorStop(1,'#1B5E20');
+    X.fillStyle=gg; X.fillRect(0,H*0.62,W,H*0.38);
+    dSun(W/2-30,56,38,t);
+    dCloud(80,60,28,t,0); dCloud(520,50,24,t,2.5);
+    // confetti rain
+    let confCols=['#FF1744','#FF9800','#FFEE58','#69F0AE','#40C4FF','#E040FB'];
+    for(let i=0;i<20;i++){
+      let cx2=30+i*38+Math.sin(t*0.06+i)*16, cy2=10+((t*2.5+i*48)%(H-20));
+      X.save(); X.fillStyle=confCols[i%confCols.length]; X.globalAlpha=0.8;
+      X.translate(cx2,cy2); X.rotate(t*0.1+i); X.fillRect(-5,-3,10,6); X.restore();
+    }
+    let gY=H*0.62, cx=W*0.32;
+    // hole in ground
+    X.fillStyle='#5D4037'; X.beginPath(); X.ellipse(cx,gY+10,34,12,0,0,Math.PI*2); X.fill();
+    // small sapling
+    dTrunk(cx,gY,55,18,'#4CAF50');
+    dCanopy(cx,gY-72,40,34,'#81C784','#388E3C',true);
+    em('🌱',cx,gY-90,28);
+    // child gardener
+    em('👧',cx+90,gY-24,48);
+    // watering can arc
+    X.save(); X.strokeStyle='#29B6F6'; X.lineWidth=4; X.setLineDash([7,5]); X.shadowColor='#29B6F6'; X.shadowBlur=12;
+    X.beginPath(); X.moveTo(cx+110,gY-14); X.quadraticCurveTo(cx+68,gY-50,cx+12,gY-36); X.stroke(); X.restore();
+    // water drops
+    for(let i=0;i<6;i++){
+      let wd=cx+8+i*9, wh=gY-12-((t*2.0+i*22)%56);
+      X.save(); X.globalAlpha=0.9; em('💧',wd,wh,16); X.restore();
+    }
+    // birthday cake
+    em('🎂',W*0.72,gY-58,52);
+    // balloons & party
+    ['🎈','🎉','🌟','🎊','🎁'].forEach((e,i)=>{
+      em(e, W*0.58+i*36, gY-145+Math.sin(t*0.05+i)*12, 32);
+    });
+    // step arrows: small → big tree
+    let steps=[
+      [cx,gY-50,'🌱 Dig & plant'],
+      [cx+160,gY-50,'💧 Water daily'],
+      [cx+310,gY-100,'☀️ Give sunlight'],
+    ];
+    // dotted path
+    X.save(); X.strokeStyle='#FFC107'; X.lineWidth=3; X.setLineDash([10,7]);
+    X.beginPath(); X.moveTo(cx,gY-40); X.lineTo(cx+160,gY-40); X.lineTo(cx+310,gY-70); X.stroke(); X.restore();
+    steps.forEach(([sx,sy,lbl],i)=>{
+      em(['🌱','🌿','🌳'][i],sx,sy,28+i*14);
+      wordBubble(lbl,sx,sy-36,'white','#1B5E20');
+    });
+    // future big tree
+    let fcx=cx+310;
+    dTrunk(fcx,gY,100,30);
+    dCanopy(fcx,gY-148,78,72,'#4CAF50','#1B5E20');
+    treeFace(fcx,gY,100,Math.sin(t*0.04)*5);
+    bigLbl('🎂 Plant a tree on your BIRTHDAY!',W*0.5,H*0.62-310,null,'#1B5E20',18);
+    bigLbl('It grows with YOU! 🌳💚',W*0.5,H*0.62-280,'rgba(255,255,255,0.2)','white',16);
+    topBanner('🎂  PLANT A BIRTHDAY TREE — A gift to our Earth!','#AD1457');
+  }
+
+  /* ─── ANIMATION ENGINE ─── */
+  function renderFrame(ts){
+    if(!sst) sst=ts; tick=(ts-sst)*0.05;
+    X.clearRect(0,0,W,H); SLIDES[cS].draw(tick);
+    let el=ts-sst, ov=((cS/SLIDES.length)+(el/SLIDE_DUR)/SLIDES.length)*100;
+    document.getElementById('cartoon-progress').style.width=Math.min(ov,100)+'%';
+    document.getElementById('scene-badge').textContent=`Scene ${cS+1} / ${SLIDES.length}`;
+    refreshThumbs();
+    if(el>=SLIDE_DUR && playing){
+      if(cS<SLIDES.length-1){ cS++; sst=null; tick=0; updateText(); autoSpeak(); }
+      else { endLesson(); return; }
+    }
+    if(playing) afr=requestAnimationFrame(renderFrame);
+  }
+  function endLesson(){
+    playing=false;
+    document.getElementById('cartoon-progress').style.width='100%';
+    document.getElementById('slide-icon').textContent='🏆';
+    document.getElementById('slide-title').textContent='AMAZING! You finished!';
+    document.getElementById('slide-text').textContent='WOW! You learned ALL parts of a tree! You are SO smart! 🌟🎉 Now press the Worksheet button!';
+    document.getElementById('slide-textbox').style.background='rgba(255,215,0,0.28)';
+    document.getElementById('slide-textbox').style.borderColor='#FFC107';
+    if(window.speechSynthesis){
+      let u=new SpeechSynthesisUtterance('Amazing! You finished the whole lesson! You learned all the parts of a tree! Roots, trunk, bark, branches, and leaves! You are SO smart! Well done!');
+      u.rate=0.82; u.pitch=1.2; window.speechSynthesis.speak(u);
+    }
+  }
+  function updateText(){
+    let s=SLIDES[cS];
+    document.getElementById('slide-icon').textContent=s.icon;
+    document.getElementById('slide-title').textContent=s.title;
+    document.getElementById('slide-text').textContent=s.audio;
+    document.getElementById('slide-textbox').style.borderColor=s.bdCol;
+    document.getElementById('slide-textbox').style.background='rgba(255,255,255,0.07)';
+  }
+  function autoSpeak(){
+    if(window.speechSynthesis){
+      window.speechSynthesis.cancel();
+      let u=new SpeechSynthesisUtterance(SLIDES[cS].audio);
+      u.rate=0.78; u.pitch=1.18; u.volume=1;
+      // try a child-friendly voice if available
+      let voices=window.speechSynthesis.getVoices();
+      let nice=voices.find(v=>v.name.includes('Google')||v.name.includes('Samantha')||v.name.includes('Karen'));
+      if(nice) u.voice=nice;
+      setTimeout(()=>window.speechSynthesis.speak(u),380);
+    }
+  }
+  function refreshThumbs(){
+    let c=document.getElementById('scene-thumbs');
+    if(!c) return;
+    if(c.children.length!==SLIDES.length){
+      c.innerHTML=SLIDES.map((s,i)=>`
+        <button id="sthumb-${i}" onclick="jumpToSlide(${i})"
+          style="background:${i===cS?s.bdCol:'#F1F8E9'};border:3px solid ${i===cS?s.bdCol:'#A5D6A7'};
+                 border-radius:18px;padding:14px 6px;cursor:pointer;font-family:'Fredoka One',cursive;
+                 font-size:13px;color:${i===cS?'white':'#1B5E20'};text-align:center;line-height:1.5;
+                 transition:all 0.25s;box-shadow:${i===cS?'0 4px 14px rgba(0,0,0,0.25)':'none'};">
+          <div style="font-size:34px;margin-bottom:6px;">${s.emoji}</div>
+          ${s.title.split(' ').slice(0,3).join(' ')}
+        </button>`).join('');
+    } else {
+      SLIDES.forEach((s,i)=>{
+        let b=document.getElementById('sthumb-'+i); if(!b) return;
+        b.style.background=i===cS?s.bdCol:'#F1F8E9';
+        b.style.borderColor=i===cS?s.bdCol:'#A5D6A7';
+        b.style.color=i===cS?'white':'#1B5E20';
+        b.style.boxShadow=i===cS?'0 4px 14px rgba(0,0,0,0.25)':'none';
+      });
+    }
+  }
+
+  /* ─── PUBLIC CONTROLS (called by buttons) ─── */
+  window.startCartoon=function(){
+    document.getElementById('play-overlay').style.display='none';
+    playing=true; updateText(); autoSpeak();
+    if(!afr) afr=requestAnimationFrame(renderFrame);
+  };
+  window.pauseCartoon=function(){
+    playing=!playing;
+    document.getElementById('btn-pause').textContent=playing?'⏸ Pause':'▶ Resume';
+    if(playing){ autoSpeak(); afr=requestAnimationFrame(renderFrame);}
+    else window.speechSynthesis&&window.speechSynthesis.cancel();
+  };
+  window.restartCartoon=function(){
+    window.speechSynthesis&&window.speechSynthesis.cancel();
+    playing=false; cS=0; sst=null; tick=0;
+    cancelAnimationFrame(afr); afr=null;
+    document.getElementById('play-overlay').style.display='flex';
+    document.getElementById('cartoon-progress').style.width='0%';
+    document.getElementById('btn-pause').textContent='⏸ Pause';
+    document.getElementById('slide-icon').textContent='🌳';
+    document.getElementById('slide-title').textContent='Hello!';
+    document.getElementById('slide-text').textContent='Press the big green PLAY button to start! 🌱 We are going to learn about trees together!';
+    document.getElementById('slide-textbox').style.borderColor='rgba(255,193,7,0.5)';
+    X.clearRect(0,0,W,H); SLIDES[0].draw(0); refreshThumbs();
+  };
+  window.speakSlide=function(){
+    let btn=document.getElementById('btn-speak');
+    btn.textContent='🔊 Speaking...';
+    if(window.speechSynthesis){
+      window.speechSynthesis.cancel();
+      let u=new SpeechSynthesisUtterance(SLIDES[cS].audio);
+      u.rate=0.78; u.pitch=1.18; u.volume=1;
+      let voices=window.speechSynthesis.getVoices();
+      let nice=voices.find(v=>v.name.includes('Google')||v.name.includes('Samantha')||v.name.includes('Karen'));
+      if(nice) u.voice=nice;
+      u.onend=()=>btn.textContent='🔊 Hear It!';
+      window.speechSynthesis.speak(u);
+    }
+  };
+  window.jumpToSlide=function(i){
+    window.speechSynthesis&&window.speechSynthesis.cancel();
+    cS=i; sst=null; tick=0; updateText();
+    document.getElementById('play-overlay').style.display='none';
+    if(!playing){ playing=true; afr=requestAnimationFrame(renderFrame);}
+    autoSpeak(); refreshThumbs();
+  };
+
+  /* ─── BOOT ─── */
+  X.clearRect(0,0,W,H); SLIDES[0].draw(0); refreshThumbs();
+  // load voices early
+  if(window.speechSynthesis) window.speechSynthesis.getVoices();
+})();
+</script>
+<!-- WORKSHEET / QUIZ -->
+<div id="worksheet" class="section">
+  <div class="page-header" style="background:linear-gradient(135deg,#FFF9C4,#FFF3E0);border-color:#FFC107">
+    <div class="emoji-row">✏️ 📝 🎯 🌟</div>
+    <h1 style="color:#E65100">Worksheet Time! ✏️</h1>
+    <p style="color:#BF360C">Answer the questions. You can do it! 💪</p>
+  </div>
+
+  <div class="quiz-score-display" id="score-display">⭐ Score: 0 / 0</div>
+  <div class="quiz-progress-bar-wrap">
+    <div class="quiz-progress-fill" id="quiz-bar" style="width:0%"></div>
+  </div>
+
+  <div id="quiz-container"></div>
+</div>
+
+<!-- PROGRESS PAGE -->
+<div id="progress" class="section">
+  <div class="page-header">
+    <div class="emoji-row">⭐ 🏆 🥇 🎖️</div>
+    <h1>My Stars & Badges! ⭐</h1>
+    <p>Look how amazing you are!</p>
+  </div>
+
+  <div class="progress-section">
+    <h2>📊 My Quiz Score</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;margin-top:12px">
+      <div style="background:#E8F5E9;border-radius:16px;padding:20px;border:2px solid #A5D6A7">
+        <div style="font-size:36px;font-family:'Fredoka One',cursive;color:#2E7D32" id="prog-score">0</div>
+        <div style="font-size:14px;color:#66BB6A;font-weight:700">Correct</div>
+      </div>
+      <div style="background:#FFF9C4;border-radius:16px;padding:20px;border:2px solid #FFC107">
+        <div style="font-size:36px;font-family:'Fredoka One',cursive;color:#F57F17" id="prog-total">0</div>
+        <div style="font-size:14px;color:#FFA000;font-weight:700">Answered</div>
+      </div>
+      <div style="background:#F3E5F5;border-radius:16px;padding:20px;border:2px solid #CE93D8">
+        <div style="font-size:36px;font-family:'Fredoka One',cursive;color:#7B1FA2" id="prog-pct">0%</div>
+        <div style="font-size:14px;color:#AB47BC;font-weight:700">My Score</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <h2>🏅 My Badges</h2>
+    <div class="badge-grid" id="badge-grid">
+      <div class="badge" id="badge-start"><span class="badge-icon">🌱</span><div class="badge-name">Started!</div></div>
+      <div class="badge" id="badge-leaf"><span class="badge-icon">🍃</span><div class="badge-name">Leaf Expert</div></div>
+      <div class="badge" id="badge-trunk"><span class="badge-icon">🪵</span><div class="badge-name">Trunk Expert</div></div>
+      <div class="badge" id="badge-roots"><span class="badge-icon">🌱</span><div class="badge-name">Root Expert</div></div>
+      <div class="badge" id="badge-quiz3"><span class="badge-icon">⭐</span><div class="badge-name">3 Correct!</div></div>
+      <div class="badge" id="badge-quiz5"><span class="badge-icon">🌟</span><div class="badge-name">5 Correct!</div></div>
+      <div class="badge" id="badge-finish"><span class="badge-icon">🏆</span><div class="badge-name">All Done!</div></div>
+      <div class="badge" id="badge-perfect"><span class="badge-icon">💎</span><div class="badge-name">Perfect!</div></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:20px">
+    <button class="start-btn" style="font-size:20px;padding:14px 40px" onclick="showPage('worksheet')">
+      ✏️ Back to Worksheet
+    </button>
+  </div>
+</div>
+
+<!-- CELEBRATION OVERLAY -->
+<div class="celebration-overlay" id="celebration">
+  <div class="celebration-box">
+    <div class="stars-row" id="cele-stars">⭐⭐⭐</div>
+    <h2 id="cele-title">AMAZING!</h2>
+    <p id="cele-msg">You got it right! Keep going!</p>
+    <button class="celebration-close" onclick="closeCelebration()">Yay! 🎉</button>
+  </div>
+</div>
+
+<script>
+// ===== QUIZ DATA =====
+const quizData = [
+  {
+    q: "What do LEAVES do for the tree? 🍃",
+    image: "🍃",
+    options: [
+      { text: "Make food", emoji: "🌿", correct: true },
+      { text: "Drink water", emoji: "💧", correct: false },
+      { text: "Hold the tree", emoji: "🪵", correct: false },
+      { text: "Make seeds", emoji: "🌱", correct: false }
+    ],
+    feedback_good: "YES! 🌟 Leaves make food using sunlight! You are SO smart!",
+    feedback_bad: "The answer is: Leaves make food for the tree using sunlight! 🍃"
+  },
+  {
+    q: "Which part of the tree is UNDER the ground? 🌍",
+    image: "🌱",
+    options: [
+      { text: "Branches", emoji: "🌿", correct: false },
+      { text: "Roots", emoji: "🌱", correct: true },
+      { text: "Leaves", emoji: "🍃", correct: false },
+      { text: "Trunk", emoji: "🪵", correct: false }
+    ],
+    feedback_good: "CORRECT! 🎉 Roots are underground! They drink water and hold the tree!",
+    feedback_bad: "The answer is ROOTS! They live under the ground and hold the tree! 🌱"
+  },
+  {
+    q: "What is the BIG THICK part of the tree called? 🌳",
+    image: "🪵",
+    options: [
+      { text: "Leaf", emoji: "🍃", correct: false },
+      { text: "Root", emoji: "🌱", correct: false },
+      { text: "Trunk", emoji: "🪵", correct: true },
+      { text: "Branch", emoji: "🌿", correct: false }
+    ],
+    feedback_good: "WONDERFUL! 🌟 The trunk is the big strong body of the tree!",
+    feedback_bad: "The big thick part is called the TRUNK! It holds the tree up tall! 🪵"
+  },
+  {
+    q: "On your birthday, what can you plant as a gift to Earth? 🎂",
+    image: "🎂",
+    options: [
+      { text: "A flower pot", emoji: "🪴", correct: false },
+      { text: "A new tree! 🌱", emoji: "🌳", correct: true },
+      { text: "A rock", emoji: "🪨", correct: false },
+      { text: "A sand castle", emoji: "🏰", correct: false }
+    ],
+    feedback_good: "🎉 YES! Plant a TREE on your birthday! It's a gift to Earth!",
+    feedback_bad: "You can plant a TREE on your birthday as a special gift to our Earth! 🌱"
+  },
+  {
+    q: "What does a tree NEED to grow? 💧",
+    image: "🌤️",
+    options: [
+      { text: "Sugar and cake", emoji: "🎂", correct: false },
+      { text: "Water and sunlight", emoji: "☀️", correct: true },
+      { text: "Toys and games", emoji: "🎮", correct: false },
+      { text: "Music and dance", emoji: "🎵", correct: false }
+    ],
+    feedback_good: "BRILLIANT! ☀️💧 Trees need sunlight and water to grow big and healthy!",
+    feedback_bad: "Trees need WATER and SUNLIGHT to grow! Just like you need food! ☀️💧"
+  },
+  {
+    q: "What is the rough SKIN of the tree called? 🌳",
+    image: "🟫",
+    options: [
+      { text: "Bark", emoji: "🪵", correct: true },
+      { text: "Leaf", emoji: "🍃", correct: false },
+      { text: "Seed", emoji: "🌱", correct: false },
+      { text: "Flower", emoji: "🌸", correct: false }
+    ],
+    feedback_good: "SUPER! 🌟 BARK is the rough skin that protects the trunk!",
+    feedback_bad: "The rough skin of the tree is called BARK! It protects the trunk! 🟫"
+  },
+  {
+    q: "Trees give us clean _____ to breathe! 🌬️",
+    image: "🌬️",
+    options: [
+      { text: "Air", emoji: "🌿", correct: true },
+      { text: "Juice", emoji: "🧃", correct: false },
+      { text: "Fire", emoji: "🔥", correct: false },
+      { text: "Sand", emoji: "🏖️", correct: false }
+    ],
+    feedback_good: "AMAZING! 🌟 Trees give us fresh CLEAN AIR to breathe every day!",
+    feedback_bad: "Trees give us clean AIR to breathe! That's why trees are so important! 🌬️"
+  },
+  {
+    q: "What is the FIRST step to plant a tree? 🌱",
+    image: "🛠️",
+    options: [
+      { text: "Water the tree", emoji: "💧", correct: false },
+      { text: "Dig a hole", emoji: "🕳️", correct: true },
+      { text: "Pick the fruits", emoji: "🍎", correct: false },
+      { text: "Cut the branches", emoji: "✂️", correct: false }
+    ],
+    feedback_good: "CORRECT! 🎉 First dig a hole, then put the sapling in!",
+    feedback_bad: "The first step is to DIG A HOLE in the soil! Then you put the plant in! 🕳️"
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = 0;
+let badgesEarned = { start: false, leaf: false, trunk: false, roots: false, quiz3: false, quiz5: false, finish: false, perfect: false };
+
+// ===== INIT QUIZ =====
+function initQuiz() {
+  currentQ = 0; score = 0; answered = 0;
+  buildQuestion();
+  updateScoreDisplay();
+}
+
+function buildQuestion() {
+  if (currentQ >= quizData.length) { showFinalCelebration(); return; }
+  const q = quizData[currentQ];
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = `
+    <div class="quiz-card">
+      <div class="quiz-image">${q.image}</div>
+      <div class="quiz-question">Q${currentQ+1}. ${q.q}</div>
+      <div class="quiz-options" id="opts">
+        ${q.options.map((o,i) => `
+          <div class="quiz-option" onclick="answerQ(${i})" id="opt-${i}">
+            <span class="opt-emoji">${o.emoji}</span>
+            ${o.text}
+          </div>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="q-feedback"></div>
+      <button class="next-btn" id="next-btn" onclick="nextQ()">Next Question ➡️</button>
+    </div>`;
+}
+
+function answerQ(idx) {
+  const q = quizData[currentQ];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(o => o.classList.add('disabled'));
+  answered++;
+  const fb = document.getElementById('q-feedback');
+  const nb = document.getElementById('next-btn');
+  if (q.options[idx].correct) {
+    score++;
+    opts[idx].classList.add('correct');
+    fb.textContent = q.feedback_good;
+    fb.className = 'quiz-feedback show good';
+    triggerConfetti(5);
+    showCelebration(score);
+  } else {
+    opts[idx].classList.add('wrong');
+    q.options.forEach((o,i) => { if(o.correct) opts[i].classList.add('correct'); });
+    fb.textContent = q.feedback_bad;
+    fb.className = 'quiz-feedback show bad';
+  }
+  nb.className = 'next-btn show';
+  updateScoreDisplay();
+  updateProgress();
+  checkBadges();
+}
+
+function nextQ() {
+  currentQ++;
+  buildQuestion();
+  updateProgress();
+}
+
+function updateScoreDisplay() {
+  document.getElementById('score-display').textContent = `⭐ Score: ${score} / ${answered}`;
+  document.getElementById('prog-score').textContent = score;
+  document.getElementById('prog-total').textContent = answered;
+  document.getElementById('prog-pct').textContent = answered > 0 ? Math.round(score/answered*100)+'%' : '0%';
+}
+
+function updateProgress() {
+  const pct = (currentQ / quizData.length) * 100;
+  document.getElementById('quiz-bar').style.width = pct + '%';
+}
+
+function checkBadges() {
+  if (!badgesEarned.start) { earnBadge('start'); }
+  if (score >= 3 && !badgesEarned.quiz3) earnBadge('quiz3');
+  if (score >= 5 && !badgesEarned.quiz5) earnBadge('quiz5');
+  if (currentQ >= quizData.length && !badgesEarned.finish) earnBadge('finish');
+  if (score === quizData.length && !badgesEarned.perfect) earnBadge('perfect');
+}
+
+function earnBadge(id) {
+  badgesEarned[id] = true;
+  const el = document.getElementById('badge-'+id);
+  if (el) el.classList.add('earned');
+}
+
+// ===== CELEBRATION =====
+function showCelebration(sc) {
+  const msgs = [
+    ['🌟', 'Great Job!', 'Keep going! You are amazing! 🌳'],
+    ['⭐⭐', 'Wonderful!', 'You know your trees! 🍃'],
+    ['🌟🌟🌟', 'SUPERSTAR!', 'You are a tree expert! 🏆'],
+    ['🏆', 'CHAMPION!', 'Incredible! Earth loves you! 🌍'],
+  ];
+  const m = msgs[Math.min(sc-1, msgs.length-1)];
+  document.getElementById('cele-stars').textContent = m[0];
+  document.getElementById('cele-title').textContent = m[1];
+  document.getElementById('cele-msg').textContent = m[2];
+  document.getElementById('celebration').classList.add('show');
+  triggerConfetti(20);
+}
+
+function showFinalCelebration() {
+  document.getElementById('quiz-container').innerHTML = `
+    <div class="quiz-card" style="text-align:center;border:3px solid #FFC107">
+      <div style="font-size:80px;margin-bottom:16px">🎉🏆🎉</div>
+      <h2 style="font-family:'Fredoka One',cursive;font-size:34px;color:#1B5E20;margin-bottom:12px">QUIZ COMPLETE!</h2>
+      <p style="font-size:22px;font-weight:700;color:#333;margin-bottom:16px">You scored <strong style="color:#4CAF50">${score}</strong> out of <strong>${quizData.length}</strong>!</p>
+      <div style="font-size:50px;margin-bottom:20px">${score >= 6 ? '🌟🌟🌟' : score >= 4 ? '⭐⭐' : '⭐'}</div>
+      <p style="font-size:18px;color:#666;font-weight:600;margin-bottom:20px">${score === quizData.length ? 'PERFECT SCORE! You are a TREE GENIUS! 💎' : score >= 6 ? 'Excellent work! Trees are proud of you! 🌳' : 'Good effort! Keep practising! 🌱'}</p>
+      <button class="start-btn" style="font-size:18px;padding:14px 36px;margin:6px" onclick="initQuiz()">🔄 Try Again!</button>
+      <button class="start-btn" style="font-size:18px;padding:14px 36px;margin:6px;background:#9C27B0" onclick="showPage('progress')">⭐ See My Badges!</button>
+    </div>`;
+  earnBadge('finish');
+  if (score === quizData.length) earnBadge('perfect');
+  triggerConfetti(40);
+  setTimeout(()=>{
+    document.getElementById('cele-stars').textContent = '🏆🌟🏆';
+    document.getElementById('cele-title').textContent = 'ALL DONE!';
+    document.getElementById('cele-msg').textContent = `You scored ${score} out of ${quizData.length}! Amazing work! 🌳`;
+    document.getElementById('celebration').classList.add('show');
+  }, 300);
+}
+
+function closeCelebration() {
+  document.getElementById('celebration').classList.remove('show');
+  document.querySelectorAll('.confetti-piece').forEach(e => e.remove());
+}
+
+function triggerConfetti(n) {
+  const colors = ['#4CAF50','#FFC107','#F44336','#9C27B0','#FF9800','#2196F3','#E91E63'];
+  for(let i=0;i<n;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.cssText = `left:${Math.random()*100}vw;top:-20px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*0.5}s;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 4000);
+  }
+}
+
+// ===== TREE PARTS =====
+function showPart(part) {
+  ['leaves','trunk','branches','roots','bark'].forEach(p => {
+    document.getElementById('info-'+p).classList.remove('show');
+  });
+  const el = document.getElementById('info-'+part);
+  el.classList.add('show');
+  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  earnBadge(part==='leaves'?'leaf':part==='trunk'?'trunk':part==='roots'?'roots':null);
+}
+
+// ===== AUDIO =====
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.85; u.pitch = 1.1; u.volume = 1;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+// ===== VIDEO - opens on YouTube directly =====
+
+// ===== PAGE NAV =====
+function showPage(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(id) || document.getElementById('page-cover');
+  if(id === 'cover') {
+    document.getElementById('page-cover').style.display = 'flex';
+    target.classList.add('active');
+  } else {
+    document.getElementById('page-cover').style.display = 'none';
+    target.classList.add('active');
+  }
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  const nav_map = {cover:0,lesson1:1,lesson2:2,lesson3:3,videos:4,worksheet:5,progress:6};
+  const nb = document.querySelectorAll('nav button')[nav_map[id]];
+  if(nb) nb.classList.add('active');
+  if(id === 'worksheet') { initQuiz(); earnBadge('start'); }
+  window.scrollTo(0,0);
+}
+
+// ===== FALLING LEAVES =====
+function makeFallingLeaves() {
+  const emojis = ['🍃','🍀','🌿','🍂','🌱'];
+  const c = document.getElementById('falling-leaves');
+  for(let i=0;i<15;i++){
+    const l = document.createElement('span');
+    l.className = 'leaf';
+    l.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    l.style.cssText = `left:${Math.random()*100}%;animation-duration:${4+Math.random()*6}s;animation-delay:${Math.random()*5}s;font-size:${16+Math.random()*16}px;`;
+    c.appendChild(l);
+  }
+}
+
+// ===== COVER PAGE FIX =====
+document.addEventListener('DOMContentLoaded', () => {
+  // Show cover section
+  document.getElementById('cover').style.display = 'block';
+  document.getElementById('page-cover').style.display = 'flex';
+  makeFallingLeaves();
+  initQuiz();
+});
+</script>
+</body>
+</html>
